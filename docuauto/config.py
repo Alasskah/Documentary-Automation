@@ -24,6 +24,8 @@ MAX_DURATION_SECONDS = 120
 @dataclass(frozen=True)
 class Settings:
     output_dir: Path = Path("output")
+    jobs_dir: Path = Path("jobs")
+    budget_mode: str = "free_only"  # the only supported mode: paid providers are blocked
     log_level: str = "INFO"
     video_width: int = 1280
     video_height: int = 720
@@ -108,6 +110,13 @@ def load_settings(
             f"Setting LOG_LEVEL must be one of {', '.join(VALID_LOG_LEVELS)}, but it is {log_level!r}."
         )
 
+    budget_mode = env.get("BUDGET_MODE", "").strip() or "free_only"
+    if budget_mode != "free_only":
+        raise ConfigError(
+            f"BUDGET_MODE={budget_mode!r} is not supported. This project only runs in 'free_only' "
+            f"mode, so no paid service can be used. Remove the setting or set BUDGET_MODE=free_only."
+        )
+
     width = _get_int(env, "VIDEO_WIDTH", 1280, 320, 3840)
     height = _get_int(env, "VIDEO_HEIGHT", 720, 180, 2160)
     if width % 2 or height % 2:
@@ -115,6 +124,8 @@ def load_settings(
 
     return Settings(
         output_dir=Path(env.get("OUTPUT_DIR", "").strip() or "output"),
+        jobs_dir=Path(env.get("JOBS_DIR", "").strip() or "jobs"),
+        budget_mode=budget_mode,
         log_level=log_level,
         video_width=width,
         video_height=height,
