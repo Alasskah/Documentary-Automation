@@ -35,3 +35,8 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Documentary jobs: keep the text (script, plan), not the media
+jobs/*/media/
+jobs/*/work/
+jobs/*/quota.json
