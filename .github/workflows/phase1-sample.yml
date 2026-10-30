@@ -1,0 +1,69 @@
+name: Phase 1 - test and sample video
+
+# Runs when you tap "Run workflow" in the Actions tab, on pull requests, and on pushes to main.
+# It never uploads or publishes anything and uses no secrets.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read   # read-only: this workflow cannot change your repository
+
+concurrency:
+  group: phase1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15   # hard stop so a stuck job cannot burn your free minutes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install FFmpeg and a font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Check the environment
+        run: python -m docuauto check
+
+      - name: Run automated tests
+        run: python -m pytest
+
+      - name: Build the 60 second sample video
+        run: python -m docuauto sample
+
+      - name: Show the report on the run summary page
+        if: always()
+        run: |
+          for f in output/*/report.md; do
+            [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Save the results as a downloadable artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-video-and-report
+          path: |
+            output/*/sample_video.mp4
+            output/*/preview.jpg
+            output/*/report.md
+            output/*/job.json
+            output/*/captions.srt
+            output/*/run.log
+          if-no-files-found: warn
+          retention-days: 7   # keeps you well inside the 500 MB free artifact storage

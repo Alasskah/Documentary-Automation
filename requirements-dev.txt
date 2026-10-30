@@ -1,0 +1,3 @@
+-r requirements.txt
+# Test runner. License: MIT.
+pytest>=8.0

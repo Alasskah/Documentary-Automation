@@ -1,0 +1,4 @@
+# Runtime dependencies for Phase 1.
+# Pillow draws the sample pictures. License: MIT-CMU (permissive, free).
+# FFmpeg is a separate program, not a Python package (see docs/SETUP_IPHONE.md).
+Pillow>=10.0,<13

@@ -1,0 +1,128 @@
+"""Settings, read from environment variables (and an optional local .env file).
+
+Phase 1 needs no secrets. Nothing here ever reads or stores credentials.
+Real environment variables always win over values in a .env file.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, MutableMapping, Optional, Mapping, Union
+
+from .errors import ConfigError
+
+VALID_LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
+
+# Phase 1 safety limits: keep the test small so it fits comfortably in the
+# free GitHub Actions allowance.
+MIN_DURATION_SECONDS = 5
+MAX_DURATION_SECONDS = 120
+
+
+@dataclass(frozen=True)
+class Settings:
+    output_dir: Path = Path("output")
+    log_level: str = "INFO"
+    video_width: int = 1280
+    video_height: int = 720
+    video_fps: int = 30
+    sample_duration_seconds: int = 60
+    ffmpeg_path: str = ""   # empty = find "ffmpeg" on the system PATH
+    ffprobe_path: str = ""  # empty = find "ffprobe" on the system PATH
+    font_path: str = ""     # empty = try common fonts, then Pillow's built-in
+
+
+def parse_dotenv(text: str) -> Dict[str, str]:
+    """Parse simple KEY=VALUE lines. Ignores blank lines and # comments."""
+    values: Dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key:
+            values[key] = value
+    return values
+
+
+def load_dotenv_file(
+    path: Union[str, Path], environ: Optional[MutableMapping[str, str]] = None
+) -> int:
+    """Copy values from a .env file into the environment.
+
+    Existing environment variables are never overwritten. Returns how many
+    values were added. A missing file is fine and returns 0.
+    """
+    target = os.environ if environ is None else environ
+    file_path = Path(path)
+    if not file_path.is_file():
+        return 0
+    added = 0
+    for key, value in parse_dotenv(file_path.read_text(encoding="utf-8")).items():
+        if key not in target:
+            target[key] = value
+            added += 1
+    return added
+
+
+def _get_int(env: Mapping[str, str], name: str, default: int, low: int, high: int) -> int:
+    raw = env.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError:
+        raise ConfigError(
+            f"Setting {name} must be a whole number, but it is {raw!r}. "
+            f"Example: {name}={default}"
+        ) from None
+    if not low <= value <= high:
+        raise ConfigError(f"Setting {name} must be between {low} and {high}, but it is {value}.")
+    return value
+
+
+def load_settings(
+    env: Optional[Mapping[str, str]] = None,
+    dotenv_path: Optional[Union[str, Path]] = ".env",
+) -> Settings:
+    """Build Settings from the environment.
+
+    Pass `env` (a dict) in tests to avoid touching the real environment.
+    """
+    if env is None:
+        if dotenv_path:
+            load_dotenv_file(dotenv_path)
+        env = os.environ
+
+    log_level = env.get("LOG_LEVEL", "INFO").strip().upper() or "INFO"
+    if log_level not in VALID_LOG_LEVELS:
+        raise ConfigError(
+            f"Setting LOG_LEVEL must be one of {', '.join(VALID_LOG_LEVELS)}, but it is {log_level!r}."
+        )
+
+    width = _get_int(env, "VIDEO_WIDTH", 1280, 320, 3840)
+    height = _get_int(env, "VIDEO_HEIGHT", 720, 180, 2160)
+    if width % 2 or height % 2:
+        raise ConfigError("VIDEO_WIDTH and VIDEO_HEIGHT must both be even numbers (video format requirement).")
+
+    return Settings(
+        output_dir=Path(env.get("OUTPUT_DIR", "").strip() or "output"),
+        log_level=log_level,
+        video_width=width,
+        video_height=height,
+        video_fps=_get_int(env, "VIDEO_FPS", 30, 10, 60),
+        sample_duration_seconds=_get_int(
+            env, "SAMPLE_DURATION_SECONDS", 60, MIN_DURATION_SECONDS, MAX_DURATION_SECONDS
+        ),
+        ffmpeg_path=env.get("FFMPEG_PATH", "").strip(),
+        ffprobe_path=env.get("FFPROBE_PATH", "").strip(),
+        font_path=env.get("FONT_PATH", "").strip(),
+    )

@@ -1,0 +1,10 @@
+[project]
+name = "docuauto"
+version = "0.1.0"
+description = "Automated faceless documentary video pipeline (Phase 1: safe sample test)."
+requires-python = ">=3.9"
+dependencies = ["Pillow>=10.0,<13"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
