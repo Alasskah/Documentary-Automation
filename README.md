@@ -24,7 +24,15 @@ Turn a topic into a finished, uploaded documentary video automatically:
 
 ## Status
 
-Planning stage. No code has been written yet. The project plan is being drafted and will be added to this repository once approved.
+**Phase 1 (foundation and safe test) is built.** It makes a ~60 second sample video from
+self-generated content to prove the machinery works. It uploads nothing, needs no secrets and
+costs nothing. Phases 2-4 (real research, scripts, narration, visuals, YouTube private upload,
+scheduling) are not started.
+
+- Full plan: [docs/PLAN.md](docs/PLAN.md)
+- iPhone guide (merge, run, download): [docs/SETUP_IPHONE.md](docs/SETUP_IPHONE.md)
+
+Local commands (optional): `python -m docuauto check`, `python -m docuauto sample`, `python -m pytest`.
 
 ## Planned Stack
 
