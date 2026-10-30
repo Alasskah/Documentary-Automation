@@ -43,3 +43,19 @@ class FFmpegError(DocuAutoError):
 
 class VerificationError(DocuAutoError):
     """The finished video did not pass the automatic checks."""
+
+
+class PaidProviderBlocked(DocuAutoError):
+    """A service that needs payment was requested. This project is free-only."""
+
+
+class QuotaExceeded(DocuAutoError):
+    """A free-tier daily allowance is used up. Wait for the reset; never pay."""
+
+
+class ProviderNotFound(DocuAutoError):
+    """No provider with that name is registered."""
+
+
+class GateError(DocuAutoError):
+    """A stage was started out of order or before a required approval."""
