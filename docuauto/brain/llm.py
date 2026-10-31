@@ -13,7 +13,7 @@ import hashlib
 from pathlib import Path
 from typing import Any, Callable, Optional, Union
 
-from ..errors import BrainError
+from ..errors import BrainError, QuotaExceeded
 from ..ledger import CostLedger
 from ..providers.base import LLMProvider
 from ..quota import QuotaTracker
@@ -42,7 +42,7 @@ class LLMRunner:
 
     def ask_json(
         self, task: str, prompt: str, validate: Validator, *, system: str = "", salt: str = "",
-        max_output_tokens: int = 8192,
+        max_output_tokens: int = 8192, temperature: float = 0.7,
     ) -> Any:
         """Ask for JSON, validate it, allow ONE repair attempt, save the valid answer."""
         cache_file = self.cache_dir / f"{self._key(task, system, prompt, salt)}.json"
@@ -54,8 +54,13 @@ class LLMRunner:
         current_prompt, last_problem = prompt, ""
         for attempt in (1, 2):
             self.tracker.consume(self.provider.info)          # raises QuotaExceeded, never pays
-            result = self.provider.generate(current_prompt, system=system, json_mode=True,
-                                            max_output_tokens=max_output_tokens)
+            try:
+                result = self.provider.generate(current_prompt, system=system, json_mode=True,
+                                                max_output_tokens=max_output_tokens, temperature=temperature)
+            except QuotaExceeded as exc:
+                if exc.daily_exhausted:
+                    self.tracker.mark_exhausted(self.provider.info)   # no more network calls today
+                raise
             self.ledger.record(self.provider.info, note=f"{task} (try {attempt})")
             self.real_calls += 1
             self.on_call()

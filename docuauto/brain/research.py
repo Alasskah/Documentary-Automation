@@ -226,7 +226,7 @@ def run_research(job, llm: LLMRunner, providers: Sequence[SourceProvider]) -> Tu
     texts = load_source_texts(job.dir, sources)
     wanted = min(60, max(15, minutes * 3))
     data = llm.ask_json("extract_claims", build_extract_prompt(topic, sources, texts, wanted), validate_extract,
-                        system=EXTRACT_SYSTEM, max_output_tokens=16384)
+                        system=EXTRACT_SYSTEM, max_output_tokens=16384, temperature=0.2)
     claims = verify_claims(data["claims"], texts)
     needed = min_verified_needed(minutes)
     write_json(Path(job.dir) / "research" / "claims.json", {

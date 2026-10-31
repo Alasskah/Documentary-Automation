@@ -50,7 +50,14 @@ class PaidProviderBlocked(DocuAutoError):
 
 
 class QuotaExceeded(DocuAutoError):
-    """A free-tier daily allowance is used up. Wait for the reset; never pay."""
+    """A free-tier allowance is used up. Wait for the reset; never pay.
+
+    `daily_exhausted` is True only when the provider clearly said the DAY's allowance is gone.
+    """
+
+    def __init__(self, message: str, daily_exhausted: bool = False) -> None:
+        super().__init__(message)
+        self.daily_exhausted = daily_exhausted
 
 
 class ProviderNotFound(DocuAutoError):
@@ -64,9 +71,10 @@ class GateError(DocuAutoError):
 class NetworkError(DocuAutoError):
     """An outside web request failed. `status` is the HTTP code (0 = no response)."""
 
-    def __init__(self, message: str, status: int = 0) -> None:
+    def __init__(self, message: str, status: int = 0, body: str = "") -> None:
         super().__init__(message)
         self.status = status
+        self.body = body          # raw server text (never shown to the user unredacted)
 
 
 class BrainError(DocuAutoError):

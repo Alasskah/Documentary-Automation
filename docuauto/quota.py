@@ -52,6 +52,13 @@ class QuotaTracker:
         self._state[info.name] = {"day": self._today(info), "used": used + units}
         self._save()
 
+    def mark_exhausted(self, info: ProviderInfo) -> None:
+        """The provider itself said today's allowance is gone: stop calling until it resets."""
+        if info.daily_quota is None:
+            return
+        self._state[info.name] = {"day": self._today(info), "used": max(self.used(info), info.daily_quota)}
+        self._save()
+
     def _save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")

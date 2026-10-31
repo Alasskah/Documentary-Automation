@@ -7,7 +7,7 @@ from docuauto.providers.base import (AudioResult, CostClass, ImageProvider, Kind
 class FakeLLM(LLMProvider):
     info = ProviderInfo("fake-llm", Kind.LLM, CostClass.FREE_TIER, daily_quota=3)
 
-    def generate(self, prompt, *, system="", json_mode=False, max_output_tokens=8192):
+    def generate(self, prompt, *, system="", json_mode=False, max_output_tokens=8192, temperature=0.7):
         return LLMResult(text=f"echo: {prompt}")
 
 

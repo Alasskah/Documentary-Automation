@@ -46,9 +46,29 @@ information. So this system sends only the **topic** and **public source text**.
 - Happy? Run **approve-script** with the job name. This unlocks the next stage (not built yet). If you change
   the script afterwards, the approval is cancelled automatically.
 
-## If the free allowance runs out
+## If the free allowance runs out (HTTP 429)
 The run stops with a clear message and charges nothing. Saved answers are reused, so run **brain** again after the
 allowance resets (**midnight Pacific time**) and it continues where it stopped.
+- A **per-minute** limit: the system waits up to 90 seconds once and retries once.
+- A **daily** limit: it stops at once and remembers, so later runs that day make no calls.
+- If Google's reply is unclear it stops safely rather than retrying.
+- This wording of Google's replies is built from what Google is known to send and is **not verified against the
+  live service**; the first time you hit a limit, tell Claude exactly what the run's error said.
+- Our own cap (`GEMINI_DAILY_REQUEST_LIMIT`, default 20) is counted per attempt and saved on the `jobs-data` branch.
+
+## Your first live test (recommended settings)
+Use a harmless, well-documented public topic and a SHORT film so it uses little free allowance:
+1. Run **gemini-models** first. It proves your key works and shows the model names you can use. If
+   `gemini-2.5-flash` is not listed, set the repository variable `GEMINI_MODEL` to a listed "flash" model and
+   check in AI Studio that it is free for you.
+2. Run **new-and-brain** with topic **Mary Celeste**, style **mystery**, minutes **5**. A 5-minute film needs about
+   10 AI calls, which fits the default cap of 20 even with a repair or two.
+3. Read the run summary, then `research/report.md`, `script/script.md` and `script/factcheck.md` on `jobs-data`.
+4. Approve only if you are satisfied. Nothing is ever approved automatically, and nothing after the script exists yet.
+
+What a successful live test shows: the sources table lists real Wikipedia links; "Verified" claims quote text you
+can find on that page; the script tags cite claim numbers; the fact-check says PASSED or lists exact problems.
+Please report any red error text to Claude; never include the key.
 
 ## Adding your own sources
 On the **jobs-data** branch open `jobs/<job name>/inputs/`, tap **Add file > Create new file**, name it

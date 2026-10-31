@@ -55,6 +55,38 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check the inputs
+        env:
+          ACTION: ${{ inputs.action }}
+          TOPIC: ${{ inputs.topic }}
+          MINUTES: ${{ inputs.minutes }}
+          JOB: ${{ inputs.job }}
+          NOTES: ${{ inputs.notes }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          fail() { echo "ERROR: $1"; echo "ERROR: $1" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          case "$ACTION" in
+            new-and-brain|brain|research|script|factcheck|approve-script|status|gemini-models) ;;
+            *) fail "Unknown action." ;;
+          esac
+          if [ "$ACTION" = "new-and-brain" ]; then
+            [ -n "$TOPIC" ] || fail "Please type a topic."
+            [ "${#TOPIC}" -le 200 ] || fail "The topic must be 200 characters or fewer."
+            case "$MINUTES" in ''|*[!0-9]*) fail "Minutes must be a whole number from 1 to 20." ;; esac
+            { [ "$MINUTES" -ge 1 ] && [ "$MINUTES" -le 20 ]; } || fail "Minutes must be from 1 to 20."
+          else
+            [ "$ACTION" = "gemini-models" ] || {
+              [ -n "$JOB" ] || fail "Please type the job folder name (it is shown in the summary of the run that created it)."
+              printf '%s' "$JOB" | grep -Eq '^[a-z0-9][a-z0-9-]{0,120}$' || fail "The job name may only contain lowercase letters, digits and dashes."
+            }
+          fi
+          [ "${#NOTES}" -le 500 ] || fail "Notes must be 500 characters or fewer."
+          case "$ACTION" in
+            approve-script|status) ;;   # these never call Gemini
+            *) [ -n "$GEMINI_API_KEY" ] || fail "The GitHub secret GEMINI_API_KEY is not set. See docs/GEMINI_SETUP_IPHONE.md (never paste the key into chat)." ;;
+          esac
+          echo "Inputs look fine."
+
       - name: Install Python packages
         run: python -m pip install -r requirements.txt
 
@@ -94,7 +126,7 @@ jobs:
             case "$ACTION" in
               new-and-brain)
                 [ -n "$TOPIC" ] || { echo "ERROR: please type a topic."; exit 1; }
-                python -m docuauto new "$TOPIC" --style "$STYLE" --minutes "$MINUTES" | tee new-output.txt
+                python -m docuauto new --style "$STYLE" --minutes "$MINUTES" -- "$TOPIC" | tee new-output.txt
                 JOB_NAME=$(sed -n 's#^Created job: .*/##p' new-output.txt | head -n1)
                 python -m docuauto brain "$JOB_NAME"
                 ;;
@@ -103,7 +135,7 @@ jobs:
                 python -m docuauto "$ACTION" "$JOB" ;;
               script)
                 [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }
-                if [ "$REWRITE" = "true" ]; then python -m docuauto script "$JOB" --rewrite --notes "$NOTES"
+                if [ "$REWRITE" = "true" ]; then python -m docuauto script "$JOB" --rewrite --notes="$NOTES"
                 else python -m docuauto script "$JOB"; fi ;;
               approve-script)
                 [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }

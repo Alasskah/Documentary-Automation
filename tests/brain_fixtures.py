@@ -96,7 +96,7 @@ class ScriptedLLM(LLMProvider):
         self.queue = {}          # task -> list of raw replies consumed first (for repair tests)
         self.replies.update(overrides)
 
-    def generate(self, prompt, *, system="", json_mode=False, max_output_tokens=8192):
+    def generate(self, prompt, *, system="", json_mode=False, max_output_tokens=8192, temperature=0.7):
         task = prompt.split("]", 1)[0].replace("[TASK:", "")
         self.calls.append(task)
         if self.queue.get(task):

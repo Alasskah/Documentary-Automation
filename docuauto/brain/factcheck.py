@@ -160,7 +160,7 @@ def _validate_review(data) -> None:
 def ai_review(llm: LLMRunner, script: dict, claims: Sequence[Claim], attempt: int) -> dict:
     try:
         data = llm.ask_json("review_script", build_review_prompt(script, claims), _validate_review,
-                            salt=f"attempt{attempt}")
+                            salt=f"attempt{attempt}", temperature=0.2)
     except QuotaExceeded as exc:
         return {"status": "skipped", "reason": "free allowance used up: " + str(exc), "issues": []}
     except BrainError as exc:

@@ -58,7 +58,7 @@ class LLMResult:
 class LLMProvider(Provider):
     @abstractmethod
     def generate(self, prompt: str, *, system: str = "", json_mode: bool = False,
-                 max_output_tokens: int = 8192) -> LLMResult: ...
+                 max_output_tokens: int = 8192, temperature: float = 0.7) -> LLMResult: ...
 
 
 @dataclass

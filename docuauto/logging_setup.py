@@ -37,6 +37,11 @@ class RedactingFilter(logging.Filter):
         # Longest first so a secret containing another secret is fully masked.
         return sorted(values, key=len, reverse=True)
 
+    def scrub(self, message: str) -> str:
+        for secret in self._secret_values():
+            message = message.replace(secret, REDACTED)
+        return message
+
     def filter(self, record: logging.LogRecord) -> bool:
         message = record.getMessage()
         changed = False
@@ -77,3 +82,8 @@ def attach_file_handler(logger: logging.Logger, path: Union[str, Path]) -> loggi
 def detach_handler(logger: logging.Logger, handler: logging.Handler) -> None:
     logger.removeHandler(handler)
     handler.close()
+
+
+def redact_text(text: str, environ: Optional[Mapping[str, str]] = None) -> str:
+    """Mask secret-looking environment values in any text before it is shown or saved."""
+    return RedactingFilter(environ).scrub(text)

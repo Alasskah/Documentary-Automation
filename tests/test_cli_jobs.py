@@ -23,7 +23,9 @@ def test_new_status_approve_flow(tmp_path, capsys):
 def test_bad_input_gives_friendly_error(capsys):
     assert main(["new", "", "--style", "history"]) == 1
     assert "topic" in capsys.readouterr().err.lower()
-    assert main(["new", "x", "--minutes", "99"]) == 1
+    with pytest.raises(SystemExit) as stop:        # rejected up front by the argument parser
+        main(["new", "x", "--minutes", "99"])
+    assert stop.value.code == 2 and "from 1 to 20" in capsys.readouterr().err
 
 
 def test_paid_budget_mode_is_refused(monkeypatch, capsys):
