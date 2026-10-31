@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S1",
+    "title": "Mary Celeste",
+    "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+    "provider": "wikipedia",
+    "kind": "encyclopedia",
+    "retrieved_at": "2026-10-31T15:31:06+00:00",
+    "license_note": "CC BY-SA 4.0 text; excerpts stored for fact-checking, script is original wording.",
+    "sha256": "68c0246badadae6c5f23935c9b425a3ab4a0aac67053fe49d3ad75c1e8ec2c45",
+    "chars": 29967,
+    "file": "sources/S1.txt"
+  },
+  {
+    "id": "S2",
+    "title": "Haunting of the Mary Celeste",
+    "url": "https://en.wikipedia.org/wiki/Haunting_of_the_Mary_Celeste",
+    "provider": "wikipedia",
+    "kind": "encyclopedia",
+    "retrieved_at": "2026-10-31T15:31:06+00:00",
+    "license_note": "CC BY-SA 4.0 text; excerpts stored for fact-checking, script is original wording.",
+    "sha256": "2187c2ab7a492deb2d24a3a93d1a258ca40fd27844cc9c41e7cf84a5134da054",
+    "chars": 1409,
+    "file": "sources/S2.txt"
+  },
+  {
+    "id": "S3",
+    "title": "The Mystery of the Mary Celeste",
+    "url": "https://en.wikipedia.org/wiki/The_Mystery_of_the_Mary_Celeste",
+    "provider": "wikipedia",
+    "kind": "encyclopedia",
+    "retrieved_at": "2026-10-31T15:31:06+00:00",
+    "license_note": "CC BY-SA 4.0 text; excerpts stored for fact-checking, script is original wording.",
+    "sha256": "b22639ed34e410bcd762791668dd3abb5f9bc3defb1f74952f2151a27e7126e2",
+    "chars": 4789,
+    "file": "sources/S3.txt"
+  }
+]
