@@ -4,6 +4,10 @@ Commands
   check    Show whether this computer/runner has what the sample test needs.
   sample   Build the ~60 second sample video (nothing is uploaded).
   verify   Run the automatic checks on an existing video file.
+  new      Start a documentary job (topic + style). Free-only, nothing is generated yet.
+  status   Show a job's stages, approvals and what to do next.
+  approve  Approve a review gate so the next stage may start.
+  providers  List the services we looked at, what they cost, and the free alternative.
 """
 
 from __future__ import annotations
@@ -22,6 +26,8 @@ from .errors import DocuAutoError
 from .ffmpeg_utils import capabilities, ffmpeg_version, find_tool
 from .frames import load_font
 from .logging_setup import setup_logging
+from .pipeline.job import GATES, MAX_MINUTES, MIN_MINUTES, STYLES, PipelineJob
+from .providers.catalog import CATALOG
 from .sample_video import create_sample_video
 from .verify import verify_video
 
@@ -43,6 +49,19 @@ def _build_parser() -> argparse.ArgumentParser:
     verify = sub.add_parser("verify", help="check an existing video")
     verify.add_argument("video", type=Path)
     verify.add_argument("--seconds", type=float, required=True, help="expected length in seconds")
+    new = sub.add_parser("new", help="start a documentary job")
+    new.add_argument("topic")
+    new.add_argument("--style", default="history", choices=STYLES)
+    new.add_argument("--minutes", type=int, default=10, help=f"target length ({MIN_MINUTES}-{MAX_MINUTES})")
+
+    status = sub.add_parser("status", help="show a job")
+    status.add_argument("job", type=Path, help="job folder (inside jobs/)")
+
+    approve = sub.add_parser("approve", help="approve a review gate")
+    approve.add_argument("job", type=Path)
+    approve.add_argument("gate", choices=list(GATES))
+
+    sub.add_parser("providers", help="list known services, costs and free alternatives")
     return parser
 
 
@@ -92,6 +111,29 @@ def main(argv: Optional[List[str]] = None) -> int:
                 settings, duration_seconds=args.duration, keep_temp=args.keep_temp, logger=log)
             print(f"\nSample video: {job_dir / 'sample_video.mp4'}")
             print(f"Report      : {job_dir / 'report.md'}")
+            return 0
+        if args.command == "new":
+            job = PipelineJob.create(settings.jobs_dir, args.topic, args.style, args.minutes)
+            print(f"Created job: {job.dir}\n")
+            print(job.summary())
+            return 0
+        if args.command == "status":
+            print(PipelineJob.load(args.job).summary())
+            return 0
+        if args.command == "approve":
+            job = PipelineJob.load(args.job)
+            job.approve(args.gate)
+            print(f"Approved '{args.gate}'.\n")
+            print(job.summary())
+            return 0
+        if args.command == "providers":
+            print("Free-only mode. Anything marked PAID is blocked.\n")
+            for e in CATALOG:
+                tag = {"local_free": "FREE (local)", "free_tier": "FREE TIER", "paid": "PAID - BLOCKED"}[e.cost_class.value]
+                print(f"[{tag}] {e.kind.value}: {e.name}")
+                print(f"    {e.note}")
+                if e.free_alternative:
+                    print(f"    Free alternative: {e.free_alternative}")
             return 0
         if args.command == "verify":
             ffmpeg = find_tool("ffmpeg", settings.ffmpeg_path)
