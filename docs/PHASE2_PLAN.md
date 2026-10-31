@@ -30,7 +30,7 @@ Re-running an earlier stage cancels later results and approvals.
 
 ## Stages
 - **2A (this PR):** provider interfaces, free-only guard, quota tracker, cost ledger, honest asset types, gated job state, CLI (`new`, `status`, `approve`, `providers`). No network calls.
-- **2B:** research, script, fact-check (Gemini free tier, quota-aware).
+- **2B (built):** research, script, fact-check with the free Gemini tier (quota-aware, resumable, approval gate). See [GEMINI_SETUP_IPHONE.md](GEMINI_SETUP_IPHONE.md).
 - **2C:** scene planner.
 - **2D:** narration with Kokoro, sentence-by-sentence so timing is exact.
 - **2E:** visual providers (stock, archives, free image generation) with honest typing and pause-on-failure.

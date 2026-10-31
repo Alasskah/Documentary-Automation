@@ -40,3 +40,7 @@ dist/
 jobs/*/media/
 jobs/*/work/
 jobs/*/quota.json
+
+# Local run data (the workflow keeps these on the jobs-data branch instead)
+state/
+data/

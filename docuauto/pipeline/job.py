@@ -37,6 +37,18 @@ STYLES = ("history", "mystery", "true-story", "nature")
 MIN_MINUTES, MAX_MINUTES = 1, 20
 
 
+INPUTS_HELP = """Optional: add your own source text here, one .txt or .md file per source.
+Use PUBLIC material you are allowed to use. NOTE: on the free Gemini tier, text sent to Google may be
+used to improve its products and read by human reviewers, so never add private or sensitive text.
+
+File format:
+TITLE: Name of the source
+URL: https://where-you-found-it.example
+
+...the text itself (at least 200 characters)...
+"""
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -72,6 +84,9 @@ class PipelineJob:
             n += 1
             job_dir = Path(jobs_dir).resolve() / f"{base}-{n}"
         job_dir.mkdir(parents=True)
+        inputs = job_dir / "inputs"
+        inputs.mkdir()
+        (inputs / "README.txt").write_text(INPUTS_HELP, encoding="utf-8")
         manifest = JobManifest(job_dir, job_dir.name, kind="documentary")
         manifest.data["request"] = {"topic": topic, "style": style, "target_minutes": target_minutes}
         manifest.data["budget_mode"] = "free_only"
@@ -150,6 +165,8 @@ class PipelineJob:
             if STAGES.index(after) >= index:
                 self._gates[gate] = {"approved": False}
         self._stages[stage] = {"status": "running", "started_at": _now()}
+        if self.manifest.data.get("status") in ("blocked", "failed"):
+            self.manifest.data["status"] = "running"   # resumed after a pause
         self.save()
 
     def complete(self, stage: str) -> None:
@@ -170,15 +187,18 @@ class PipelineJob:
         if self._stages[stage]["status"] != "running":
             raise GateError(f"'{stage}' is not running (it is {self._stages[stage]['status']}).")
 
-    def approve(self, gate: str) -> None:
+    def approve(self, gate: str, meta: Optional[Dict[str, Any]] = None) -> None:
         if gate not in GATES:
             raise GateError(f"Unknown gate {gate!r}. Gates: {', '.join(GATES)}.")
         after, _ = GATES[gate]
         if self._stages[after]["status"] != "done":
             raise GateError(f"Nothing to approve yet: '{after}' is not finished "
                             f"(it is {self._stages[after]['status']}).")
-        self._gates[gate] = {"approved": True, "approved_at": _now(), "approved_by": "owner"}
+        self._gates[gate] = {"approved": True, "approved_at": _now(), "approved_by": "owner", **(meta or {})}
         self.save()
+
+    def gate_info(self, gate: str) -> Dict[str, Any]:
+        return dict(self._gates[gate])
 
     def next_action(self) -> str:
         for stage in STAGES:

@@ -43,3 +43,15 @@ def test_env_example_has_no_real_looking_secrets():
         name, _, value = line.partition("=")
         if any(h in name for h in ("KEY", "TOKEN", "SECRET", "PASSWORD")):
             assert value == "", f"{name} must be blank in .env.example"
+
+
+def test_gemini_settings_defaults_and_overrides():
+    s = load_settings(env={}, dotenv_path=None)
+    assert s.gemini_model == "gemini-2.5-flash" and s.gemini_daily_limit == 20 and str(s.state_dir) == "state"
+    s = load_settings(env={"GEMINI_MODEL": "Gemini-2.5-Flash-Lite", "GEMINI_DAILY_REQUEST_LIMIT": "5", "STATE_DIR": "st"},
+                      dotenv_path=None)
+    assert (s.gemini_model, s.gemini_daily_limit, str(s.state_dir)) == ("gemini-2.5-flash-lite", 5, "st")
+    with pytest.raises(ConfigError, match="refused"):
+        load_settings(env={"GEMINI_MODEL": "gemini-2.5-pro"}, dotenv_path=None)
+    with pytest.raises(ConfigError, match="between"):
+        load_settings(env={"GEMINI_DAILY_REQUEST_LIMIT": "0"}, dotenv_path=None)

@@ -17,7 +17,7 @@ def test_new_status_approve_flow(tmp_path, capsys):
     assert "free-only" in capsys.readouterr().out
     # approving before the work is done is refused with a friendly error
     assert main(["approve", str(job), "script_review"]) == 1
-    assert "not finished" in capsys.readouterr().err
+    assert "fact-check has not passed" in capsys.readouterr().err
 
 
 def test_bad_input_gives_friendly_error(capsys):

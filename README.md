@@ -31,6 +31,7 @@ scheduling) are not started.
 
 - Full plan: [docs/PLAN.md](docs/PLAN.md)
 - Phase 2 ($0 design): [docs/PHASE2_PLAN.md](docs/PHASE2_PLAN.md)
+- Documentary brain (research, script, fact-check) from your iPhone: [docs/GEMINI_SETUP_IPHONE.md](docs/GEMINI_SETUP_IPHONE.md)
 - iPhone guide (merge, run, download): [docs/SETUP_IPHONE.md](docs/SETUP_IPHONE.md)
 
 Local commands (optional): `python -m docuauto check`, `python -m docuauto sample`, `python -m pytest`.
