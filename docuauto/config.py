@@ -22,7 +22,7 @@ VALID_LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
 # text models or are reported as paid-only. The real $0 protection is using an API key from a
 # Google project with NO billing account: over-quota requests then fail instead of charging.
 # Run `python -m docuauto gemini-models` to see which models your own key can use.
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 _MODEL_RE = re.compile(r"^(gemini|gemma)-[a-z0-9][a-z0-9.\-]*$")
 _MODEL_BLOCKED_WORDS = ("pro", "ultra", "image", "imagen", "veo", "lyria", "tts", "live", "embedding",
                         "robotics", "omni", "audio", "video")

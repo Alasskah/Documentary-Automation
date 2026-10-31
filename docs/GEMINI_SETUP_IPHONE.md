@@ -23,7 +23,7 @@ information. So this system sends only the **topic** and **public source text**.
 3. If you ever paste the key anywhere else (chat, a file, a comment), go back to AI Studio, delete that key and
    create a new one.
 4. Optional (Variables tab): `GEMINI_DAILY_REQUEST_LIMIT` = a little under your real daily limit (default 20),
-   and `GEMINI_MODEL`. Default model: `gemini-2.5-flash`. **Model names change.** If a run says the model is not
+   and `GEMINI_MODEL`. Default model: `gemini-3.8-flash` (Google told us on 2026-10-31 that `gemini-2.5-flash` is closed to new users). **Model names change.** If a run says the model is not
    found, run the action **gemini-models** (below) to see what your key can use, then set `GEMINI_MODEL` to a
    "flash" model and check in AI Studio that it is free for you.
 
@@ -59,7 +59,7 @@ allowance resets (**midnight Pacific time**) and it continues where it stopped.
 ## Your first live test (recommended settings)
 Use a harmless, well-documented public topic and a SHORT film so it uses little free allowance:
 1. Run **gemini-models** first. It proves your key works and shows the model names you can use. If
-   `gemini-2.5-flash` is not listed, set the repository variable `GEMINI_MODEL` to a listed "flash" model and
+   `gemini-3.8-flash` is not listed, set the repository variable `GEMINI_MODEL` to a listed "flash" model and
    check in AI Studio that it is free for you.
 2. Run **new-and-brain** with topic **Mary Celeste**, style **mystery**, minutes **5**. A 5-minute film needs about
    10 AI calls, which fits the default cap of 20 even with a repair or two.
