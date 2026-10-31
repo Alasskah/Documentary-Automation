@@ -27,10 +27,10 @@ import PIL
 
 from . import __version__
 from .config import MAX_DURATION_SECONDS, MIN_DURATION_SECONDS, load_settings
-from .errors import DocuAutoError
+from .errors import DocuAutoError, NetworkError
 from .ffmpeg_utils import capabilities, ffmpeg_version, find_tool
 from .frames import load_font
-from .logging_setup import setup_logging
+from .logging_setup import redact_text, setup_logging
 from .pipeline.job import GATES, MAX_MINUTES, MIN_MINUTES, STYLES, PipelineJob
 from .providers.catalog import CATALOG
 from .brain import stages
@@ -43,6 +43,16 @@ from .quota import QuotaTracker
 from .brain.llm import LLMRunner
 from .sample_video import create_sample_video
 from .verify import verify_video
+
+
+def _minutes_arg(value: str) -> int:
+    try:
+        minutes = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"must be a whole number from {MIN_MINUTES} to {MAX_MINUTES}, not {value!r}") from None
+    if not MIN_MINUTES <= minutes <= MAX_MINUTES:
+        raise argparse.ArgumentTypeError(f"must be from {MIN_MINUTES} to {MAX_MINUTES}, not {minutes}")
+    return minutes
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -65,7 +75,7 @@ def _build_parser() -> argparse.ArgumentParser:
     new = sub.add_parser("new", help="start a documentary job")
     new.add_argument("topic")
     new.add_argument("--style", default="history", choices=STYLES)
-    new.add_argument("--minutes", type=int, default=10, help=f"target length ({MIN_MINUTES}-{MAX_MINUTES})")
+    new.add_argument("--minutes", type=_minutes_arg, default=10, help=f"target length ({MIN_MINUTES}-{MAX_MINUTES})")
 
     status = sub.add_parser("status", help="show a job")
     status.add_argument("job", type=Path, help="job folder (inside jobs/)")
@@ -98,6 +108,8 @@ PRIVACY_NOTICE = (
 
 def _resolve_job(settings, arg: Path) -> Path:
     """Accept a full path or just the job folder name inside the jobs folder."""
+    if ".." in arg.parts:
+        raise DocuAutoError("Job names cannot contain '..'. Use the job folder name shown by 'new'.")
     if arg.is_dir():
         return arg
     candidate = settings.jobs_dir / arg
@@ -195,7 +207,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             if not key:
                 raise DocuAutoError(f"{KEY_ENV} is not set. See docs/GEMINI_SETUP_IPHONE.md.")
             print("Models your key can use (confirm the one you pick is free in Google AI Studio):\n")
-            for name in list_models(key):
+            try:
+                names = list_models(key)
+            except NetworkError as exc:
+                hint = ("Google rejected the key. Check GEMINI_API_KEY is a valid AI Studio key."
+                        if exc.status in (400, 401, 403) else "Could not reach Google's model list.")
+                raise DocuAutoError(f"{hint} (HTTP {exc.status or 'no response'})") from None
+            if not names:
+                raise DocuAutoError("Google returned no usable text models for this key.")
+            for name in names:
                 print("  " + name)
             print(f"\nSet GEMINI_MODEL to one of the 'flash' models. Current setting: {settings.gemini_model}")
             return 0
@@ -228,7 +248,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(f"[{'pass' if check.passed else 'FAIL'}] {check.name}: {check.detail}")
             return 0 if result.passed else 1
     except DocuAutoError as exc:
-        print(f"\nERROR: {exc}", file=sys.stderr)
+        print(f"\nERROR: {redact_text(str(exc))}", file=sys.stderr)
         return 1
     return 2
 

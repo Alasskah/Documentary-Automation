@@ -4,7 +4,8 @@ Safety rules built in:
 - Paid-looking or non-text model names are refused (config.validate_gemini_model).
 - The key is read from the GEMINI_API_KEY environment variable, sent in a
   header (never in the address), and never printed.
-- A 429 (allowance used up) stops immediately: no retry loop, no fallback.
+- HTTP 429 is handled safely. A PER-MINUTE limit waits once (at most 90 seconds) and retries once.
+  A DAILY limit, or anything we cannot tell, stops immediately: no retry loop, no fallback, no cost.
 - IMPORTANT: Google treats a key from a Cloud project WITH BILLING enabled as
   paid. Use a key from a project that has no billing at all.
 
@@ -15,10 +16,13 @@ the first real run is the live test. Unit tests use a fake `http` function.
 from __future__ import annotations
 
 import os
-from typing import Any, Callable, Mapping, Optional
+import re
+import time
+from typing import Any, Callable, Mapping, Optional, Tuple
 
 from ..config import validate_gemini_model
 from ..errors import BrainError, ConfigError, NetworkError, QuotaExceeded
+from ..logging_setup import redact_text
 from ..net import http_json
 from .base import CostClass, Kind, LLMProvider, LLMResult, ProviderInfo
 
@@ -26,12 +30,31 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 KEY_ENV = "GEMINI_API_KEY"
 
 HttpFn = Callable[..., Any]
+MAX_RATE_LIMIT_WAIT = 90   # seconds; one wait-and-retry per call, never a loop
+_RETRY_DELAY_RE = re.compile(r'retrydelay"?\s*[:=]\s*"?(\d+(?:\.\d+)?)s', re.I)
+
+
+def classify_429(body: str) -> Tuple[str, float]:
+    """Read Google's 429 text: ('minute', seconds_to_wait), ('day', 0) or ('unknown', 0).
+
+    Based on the wording Google is known to use (quota ids containing 'PerMinute' / 'PerDay' and a
+    'retryDelay'). NOT verified against the live service: anything unclear is treated as 'unknown',
+    which stops safely instead of retrying.
+    """
+    squashed = re.sub(r"[\s_-]", "", body.lower())
+    if "perday" in squashed or "daily" in squashed:
+        return "day", 0.0
+    if "perminute" in squashed:
+        match = _RETRY_DELAY_RE.search(body)
+        return "minute", float(match.group(1)) if match else 60.0
+    return "unknown", 0.0
 
 
 class GeminiProvider(LLMProvider):
     def __init__(
         self, model: str, daily_limit: int, *,
         environ: Optional[Mapping[str, str]] = None, http: HttpFn = http_json,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         model = validate_gemini_model(model)
         key = (environ if environ is not None else os.environ).get(KEY_ENV, "").strip()
@@ -44,6 +67,7 @@ class GeminiProvider(LLMProvider):
         self.model = model
         self._key = key
         self._http = http
+        self._sleep = sleep
         self.info = ProviderInfo(
             name="gemini-text", kind=Kind.LLM, cost_class=CostClass.FREE_TIER, secret_env=KEY_ENV,
             daily_quota=daily_limit, quota_reset_tz="America/Los_Angeles",
@@ -51,32 +75,45 @@ class GeminiProvider(LLMProvider):
             notes=f"model {model}",
         )
 
+    def _scrub(self, text: str) -> str:
+        """Never let the key appear in any message, even if a server echoes it back."""
+        return redact_text(text, {"GEMINI_API_KEY": self._key})
+
     def generate(self, prompt: str, *, system: str = "", json_mode: bool = False,
-                 max_output_tokens: int = 8192) -> LLMResult:
+                 max_output_tokens: int = 8192, temperature: float = 0.7) -> LLMResult:
         body: dict = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.7, "maxOutputTokens": max_output_tokens},
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens},
         }
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         if json_mode:
             body["generationConfig"]["responseMimeType"] = "application/json"
-        try:
-            reply = self._http(ENDPOINT.format(model=self.model), method="POST",
-                               headers={"x-goog-api-key": self._key}, body=body, timeout=120)
-        except NetworkError as exc:
-            if exc.status == 429:
-                raise QuotaExceeded(
-                    "Google says the free allowance is used up (HTTP 429). Nothing was charged. "
-                    "Wait for the reset (midnight Pacific time) and run the same command again; "
-                    "finished steps are saved and will not be repeated."
-                ) from None
-            if exc.status in (400, 401, 403):
-                raise BrainError(
-                    f"Google rejected the request (HTTP {exc.status}). Check that {KEY_ENV} is a valid "
-                    f"AI Studio key and the Gemini API is available for your account/region."
-                ) from None
-            raise BrainError(f"Could not get an answer from Gemini: {exc}") from None
+        url = ENDPOINT.format(model=self.model)
+        for attempt in (1, 2):
+            try:
+                reply = self._http(url, method="POST", headers={"x-goog-api-key": self._key},
+                                   body=body, timeout=120)
+                break
+            except NetworkError as exc:
+                if exc.status == 429:
+                    kind, delay = classify_429(exc.body or str(exc))
+                    if kind == "minute" and attempt == 1:
+                        self._sleep(min(delay + 1, MAX_RATE_LIMIT_WAIT))   # brief pause, then one retry
+                        continue
+                    where = ("today's free allowance is used up" if kind == "day"
+                             else "Google says you are over a free limit")
+                    raise QuotaExceeded(
+                        f"{where} (HTTP 429). Nothing was charged. Wait for the reset (daily limits reset at "
+                        f"midnight Pacific time) and run the same command again; finished steps are saved and "
+                        f"will not be repeated.", daily_exhausted=(kind == "day")) from None
+                if exc.status in (400, 401, 403):
+                    raise BrainError(
+                        f"Google rejected the request (HTTP {exc.status}). Check that {KEY_ENV} is a valid "
+                        f"AI Studio key, the model name is available to you (run: python -m docuauto "
+                        f"gemini-models) and the Gemini API is available for your account/region."
+                    ) from None
+                raise BrainError(self._scrub(f"Could not get an answer from Gemini: {exc}")) from None
         return self._parse(reply)
 
     @staticmethod

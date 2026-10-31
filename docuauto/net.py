@@ -37,10 +37,12 @@ def http_json(
     except urllib.error.HTTPError as exc:
         snippet = ""
         try:
-            snippet = exc.read(400).decode("utf-8", "replace")
+            snippet = exc.read(1500).decode("utf-8", "replace")
         except Exception:  # noqa: BLE001 - best effort only
             pass
-        raise NetworkError(f"The server answered HTTP {exc.code}. {snippet}".strip(), status=exc.code) from None
+        short = " ".join(snippet.split())[:200]
+        raise NetworkError(f"The server answered HTTP {exc.code}. {short}".strip(), status=exc.code,
+                           body=snippet) from None
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise NetworkError(f"Could not reach the server: {getattr(exc, 'reason', exc)}") from None
     if len(raw) > MAX_RESPONSE_BYTES:

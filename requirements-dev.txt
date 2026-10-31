@@ -1,3 +1,5 @@
 -r requirements.txt
 # Test runner. License: MIT.
 pytest>=8.0
+# Reads the workflow file in tests. License: MIT.
+PyYAML>=6.0
