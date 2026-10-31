@@ -59,3 +59,15 @@ class ProviderNotFound(DocuAutoError):
 
 class GateError(DocuAutoError):
     """A stage was started out of order or before a required approval."""
+
+
+class NetworkError(DocuAutoError):
+    """An outside web request failed. `status` is the HTTP code (0 = no response)."""
+
+    def __init__(self, message: str, status: int = 0) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class BrainError(DocuAutoError):
+    """The research/script stage could not produce trustworthy output."""

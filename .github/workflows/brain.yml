@@ -1,0 +1,143 @@
+name: Documentary brain (research, script, fact-check)
+
+# Run by hand from the Actions tab. Uses ONLY a free Gemini key stored as the secret GEMINI_API_KEY.
+# Results are saved as text files on a separate branch called "jobs-data" (never on main).
+# It cannot upload or publish anything. NOTE: written for a phone workflow; see docs/GEMINI_SETUP_IPHONE.md.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: new-and-brain
+        options: [new-and-brain, brain, research, script, factcheck, approve-script, status, gemini-models]
+      topic:
+        description: "Topic (only for new-and-brain). PUBLIC topics only."
+        required: false
+        type: string
+      style:
+        description: "Style (only for new-and-brain)"
+        type: choice
+        default: history
+        options: [history, mystery, true-story, nature]
+      minutes:
+        description: "Target length in minutes (1-20; 10-15 is normal)"
+        default: "10"
+        type: string
+      job:
+        description: "Job folder name (for every action except new-and-brain; shown in the run summary)"
+        required: false
+        type: string
+      rewrite:
+        description: "script action: write a fresh draft"
+        type: boolean
+        default: false
+      notes:
+        description: "script rewrite: optional direction, e.g. 'more suspense' (max 500 characters)"
+        required: false
+        type: string
+
+permissions:
+  contents: write   # only used to save text files to the jobs-data branch
+
+concurrency:
+  group: documentary-brain-data   # one run at a time, so saved files never collide
+  cancel-in-progress: false
+
+jobs:
+  brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Make sure the jobs-data branch exists
+        run: |
+          if ! git ls-remote --exit-code --heads origin jobs-data >/dev/null 2>&1; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            empty_tree=$(git hash-object -t tree /dev/null)
+            first=$(git commit-tree "$empty_tree" -m "Start jobs-data branch")
+            git push origin "$first:refs/heads/jobs-data"
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: jobs-data
+          path: data
+
+      - name: Run the chosen action
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_DAILY_REQUEST_LIMIT: ${{ vars.GEMINI_DAILY_REQUEST_LIMIT }}
+          JOBS_DIR: data/jobs
+          STATE_DIR: data/state
+          ACTION: ${{ inputs.action }}
+          TOPIC: ${{ inputs.topic }}
+          STYLE: ${{ inputs.style }}
+          MINUTES: ${{ inputs.minutes }}
+          JOB: ${{ inputs.job }}
+          REWRITE: ${{ inputs.rewrite }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -o pipefail
+          out=run-output.txt
+          {
+            case "$ACTION" in
+              new-and-brain)
+                [ -n "$TOPIC" ] || { echo "ERROR: please type a topic."; exit 1; }
+                python -m docuauto new "$TOPIC" --style "$STYLE" --minutes "$MINUTES" | tee new-output.txt
+                JOB_NAME=$(sed -n 's#^Created job: .*/##p' new-output.txt | head -n1)
+                python -m docuauto brain "$JOB_NAME"
+                ;;
+              brain|research|factcheck)
+                [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }
+                python -m docuauto "$ACTION" "$JOB" ;;
+              script)
+                [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }
+                if [ "$REWRITE" = "true" ]; then python -m docuauto script "$JOB" --rewrite --notes "$NOTES"
+                else python -m docuauto script "$JOB"; fi ;;
+              approve-script)
+                [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }
+                python -m docuauto approve "$JOB" script_review ;;
+              status)
+                [ -n "$JOB" ] || { echo "ERROR: please type the job folder name."; exit 1; }
+                python -m docuauto status "$JOB" ;;
+              gemini-models)
+                python -m docuauto gemini-models ;;
+            esac
+          } 2>&1 | tee "$out"
+
+      - name: Show the result on the run summary page
+        if: always()
+        run: |
+          {
+            echo '### Output'
+            echo '```'
+            [ -f run-output.txt ] && cat run-output.txt
+            echo '```'
+            echo
+            echo 'Files are on branch **jobs-data** under `jobs/<job name>/` (research/report.md, script/script.md, script/factcheck.md).'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the text files to the jobs-data branch
+        if: always()
+        working-directory: data
+        env:
+          ACTION: ${{ inputs.action }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; else
+            git commit -q -m "Documentary brain: $ACTION"
+            git push origin HEAD:jobs-data
+          fi

@@ -8,6 +8,11 @@ Commands
   status   Show a job's stages, approvals and what to do next.
   approve  Approve a review gate so the next stage may start.
   providers  List the services we looked at, what they cost, and the free alternative.
+  research   Gather real sources and extract evidence-checked claims (uses free Gemini).
+  script     Write the documentary script from the verified research.
+  factcheck  Check the script against the research.
+  brain      Research + script + fact-check in one go, then stop for your approval.
+  gemini-models  Ask Google which models your free key can use (generates nothing).
 """
 
 from __future__ import annotations
@@ -28,6 +33,14 @@ from .frames import load_font
 from .logging_setup import setup_logging
 from .pipeline.job import GATES, MAX_MINUTES, MIN_MINUTES, STYLES, PipelineJob
 from .providers.catalog import CATALOG
+from .brain import stages
+from .ledger import CostLedger  # noqa: F401  (kept for type clarity)
+from .providers.gemini import KEY_ENV, GeminiProvider, list_models
+from .providers.local_files import LocalFilesSource
+from .providers.registry import ProviderRegistry
+from .providers.wikipedia import WikipediaSource
+from .quota import QuotaTracker
+from .brain.llm import LLMRunner
 from .sample_video import create_sample_video
 from .verify import verify_video
 
@@ -62,7 +75,64 @@ def _build_parser() -> argparse.ArgumentParser:
     approve.add_argument("gate", choices=list(GATES))
 
     sub.add_parser("providers", help="list known services, costs and free alternatives")
+
+    for name, helptext in (("research", "gather sources and extract verified claims"),
+                           ("script", "write the script"), ("factcheck", "fact-check the script"),
+                           ("brain", "research + script + fact-check")):
+        cmd = sub.add_parser(name, help=helptext)
+        cmd.add_argument("job", type=Path, help="job folder name or path")
+        if name == "script":
+            cmd.add_argument("--rewrite", action="store_true", help="write a fresh draft")
+            cmd.add_argument("--notes", default="", help="optional direction for the rewrite (max 500 chars)")
+        if name in ("factcheck", "brain"):
+            cmd.add_argument("--no-ai-review", action="store_true", help="skip the advisory AI review pass")
+    sub.add_parser("gemini-models", help="list the models your Gemini key can use")
     return parser
+
+
+PRIVACY_NOTICE = (
+    "Privacy note: on the FREE Gemini tier, Google may use what is sent to improve its products and human "
+    "reviewers may read it. Only the topic and public source text are sent. Never add private text to inputs/."
+)
+
+
+def _resolve_job(settings, arg: Path) -> Path:
+    """Accept a full path or just the job folder name inside the jobs folder."""
+    if arg.is_dir():
+        return arg
+    candidate = settings.jobs_dir / arg
+    if candidate.is_dir():
+        return candidate
+    raise DocuAutoError(f"No job folder found for {str(arg)!r}. Run 'python -m docuauto new <topic>' first, "
+                        f"or check the name in {settings.jobs_dir}/.")
+
+
+def _make_runner(settings, job) -> LLMRunner:
+    provider = GeminiProvider(settings.gemini_model, settings.gemini_daily_limit)
+    ProviderRegistry().register(provider)    # refuses anything paid
+    tracker = QuotaTracker(settings.state_dir / "quota.json")
+    return LLMRunner(provider, tracker, job.ledger, job.dir / "checkpoints", on_call=job.save)
+
+
+def _run_brain_command(args, settings) -> int:
+    job = PipelineJob.load(_resolve_job(settings, args.job))
+    print(PRIVACY_NOTICE + "\n")
+    llm = _make_runner(settings, job)
+    sources = [LocalFilesSource(job.dir / "inputs"), WikipediaSource()]
+    use_ai = not getattr(args, "no_ai_review", False)
+    try:
+        if args.command == "research":
+            stages.do_research(job, llm, sources)
+        elif args.command == "script":
+            stages.do_script(job, llm, rewrite=args.rewrite, notes=args.notes)
+        elif args.command == "factcheck":
+            stages.do_factcheck(job, llm, use_ai=use_ai)
+        else:
+            stages.run_brain(job, llm, sources, use_ai=use_ai)
+    finally:
+        print(f"AI calls this run: {llm.real_calls} (saved answers are reused for free)\n")
+        print(PipelineJob.load(job.dir).summary())
+    return 0
 
 
 def _cmd_check(settings, log) -> int:
@@ -117,12 +187,27 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"Created job: {job.dir}\n")
             print(job.summary())
             return 0
+        if args.command in ("research", "script", "factcheck", "brain"):
+            return _run_brain_command(args, settings)
+        if args.command == "gemini-models":
+            import os
+            key = os.environ.get(KEY_ENV, "").strip()
+            if not key:
+                raise DocuAutoError(f"{KEY_ENV} is not set. See docs/GEMINI_SETUP_IPHONE.md.")
+            print("Models your key can use (confirm the one you pick is free in Google AI Studio):\n")
+            for name in list_models(key):
+                print("  " + name)
+            print(f"\nSet GEMINI_MODEL to one of the 'flash' models. Current setting: {settings.gemini_model}")
+            return 0
         if args.command == "status":
-            print(PipelineJob.load(args.job).summary())
+            print(PipelineJob.load(_resolve_job(settings, args.job)).summary())
             return 0
         if args.command == "approve":
-            job = PipelineJob.load(args.job)
-            job.approve(args.gate)
+            job = PipelineJob.load(_resolve_job(settings, args.job))
+            if args.gate == "script_review":
+                stages.approve_script(job)
+            else:
+                job.approve(args.gate)
             print(f"Approved '{args.gate}'.\n")
             print(job.summary())
             return 0

@@ -24,9 +24,15 @@ class CatalogEntry:
 
 CATALOG: List[CatalogEntry] = [
     CatalogEntry("gemini-text", Kind.LLM, CostClass.FREE_TIER, "",
-                 "Free tier, rate-limited per project (see AI Studio for your limits). Google may use "
-                 "free-tier content to improve its products. 5,000 free search-grounding requests/month "
-                 "reported for Gemini 3.x (third-party source, verify)."),
+                 "Free tier, rate-limited per project; numeric limits are only in your AI Studio dashboard. "
+                 "Official terms: unpaid content is used to improve Google products and human reviewers may "
+                 "read it, so send only public text. Use a key from a project with NO billing. Free model "
+                 "names could not be verified from official pages: run 'gemini-models'. Search grounding is "
+                 "NOT used."),
+    CatalogEntry("wikipedia", Kind.SOURCE, CostClass.FREE_TIER, "local-files",
+                 "Official MediaWiki API, no key. CC BY-SA 4.0 text; tertiary source, a starting point only."),
+    CatalogEntry("local-files", Kind.SOURCE, CostClass.LOCAL_FREE, "",
+                 "Public text you add to a job's inputs/ folder."),
     CatalogEntry("gemini-tts", Kind.VOICE, CostClass.FREE_TIER, "kokoro",
                  "TTS models reported free (third-party source, verify limits)."),
     CatalogEntry("kokoro", Kind.VOICE, CostClass.LOCAL_FREE, "",

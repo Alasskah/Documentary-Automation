@@ -7,6 +7,7 @@ Real environment variables always win over values in a .env file.
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, MutableMapping, Optional, Mapping, Union
@@ -14,6 +15,33 @@ from typing import Dict, MutableMapping, Optional, Mapping, Union
 from .errors import ConfigError
 
 VALID_LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
+
+# Gemini model names change often and Google's pricing page could not be used to confirm
+# today's free list (the official page reachable in testing was an old snapshot). So we do NOT
+# claim a verified list. Instead we only refuse model families that are known NOT to be plain
+# text models or are reported as paid-only. The real $0 protection is using an API key from a
+# Google project with NO billing account: over-quota requests then fail instead of charging.
+# Run `python -m docuauto gemini-models` to see which models your own key can use.
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+_MODEL_RE = re.compile(r"^(gemini|gemma)-[a-z0-9][a-z0-9.\-]*$")
+_MODEL_BLOCKED_WORDS = ("pro", "ultra", "image", "imagen", "veo", "lyria", "tts", "live", "embedding",
+                        "robotics", "omni", "audio", "video")
+
+
+def validate_gemini_model(name: str) -> str:
+    """Accept only ordinary text-model names; refuse families reported as paid or non-text."""
+    lowered = name.strip().lower()
+    parts = re.split(r"[.\-]", lowered)
+    if not _MODEL_RE.match(lowered) or any(w in parts for w in _MODEL_BLOCKED_WORDS):
+        raise ConfigError(
+            f"GEMINI_MODEL={name!r} is refused. Use an ordinary text 'flash' or 'flash-lite' model "
+            f"(for example {DEFAULT_GEMINI_MODEL}); Pro, image, video, music, audio and live models "
+            f"may cost money or are not text models. Run: python -m docuauto gemini-models"
+        )
+    return lowered
+
+
+DEFAULT_GEMINI_DAILY_LIMIT = 20   # OUR conservative cap; copy your real limit from Google AI Studio
 
 # Phase 1 safety limits: keep the test small so it fits comfortably in the
 # free GitHub Actions allowance.
@@ -25,6 +53,9 @@ MAX_DURATION_SECONDS = 120
 class Settings:
     output_dir: Path = Path("output")
     jobs_dir: Path = Path("jobs")
+    state_dir: Path = Path("state")
+    gemini_model: str = DEFAULT_GEMINI_MODEL
+    gemini_daily_limit: int = DEFAULT_GEMINI_DAILY_LIMIT
     budget_mode: str = "free_only"  # the only supported mode: paid providers are blocked
     log_level: str = "INFO"
     video_width: int = 1280
@@ -117,6 +148,9 @@ def load_settings(
             f"mode, so no paid service can be used. Remove the setting or set BUDGET_MODE=free_only."
         )
 
+    gemini_model = validate_gemini_model(env.get("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL)
+    gemini_limit = _get_int(env, "GEMINI_DAILY_REQUEST_LIMIT", DEFAULT_GEMINI_DAILY_LIMIT, 1, 100000)
+
     width = _get_int(env, "VIDEO_WIDTH", 1280, 320, 3840)
     height = _get_int(env, "VIDEO_HEIGHT", 720, 180, 2160)
     if width % 2 or height % 2:
@@ -125,6 +159,9 @@ def load_settings(
     return Settings(
         output_dir=Path(env.get("OUTPUT_DIR", "").strip() or "output"),
         jobs_dir=Path(env.get("JOBS_DIR", "").strip() or "jobs"),
+        state_dir=Path(env.get("STATE_DIR", "").strip() or "state"),
+        gemini_model=gemini_model,
+        gemini_daily_limit=gemini_limit,
         budget_mode=budget_mode,
         log_level=log_level,
         video_width=width,

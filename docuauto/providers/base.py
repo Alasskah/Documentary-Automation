@@ -30,6 +30,7 @@ class Kind(str, Enum):
     VIDEO = "video"
     STOCK = "stock"
     MUSIC = "music"
+    SOURCE = "source"
 
 
 @dataclass(frozen=True)
@@ -56,7 +57,8 @@ class LLMResult:
 
 class LLMProvider(Provider):
     @abstractmethod
-    def generate(self, prompt: str, *, system: str = "", json_mode: bool = False) -> LLMResult: ...
+    def generate(self, prompt: str, *, system: str = "", json_mode: bool = False,
+                 max_output_tokens: int = 8192) -> LLMResult: ...
 
 
 @dataclass
@@ -103,3 +105,20 @@ class StockProvider(Provider):
 class MusicProvider(Provider):
     @abstractmethod
     def make_track(self, out_path: PathLike, *, seconds: float, mood: str) -> Asset: ...
+
+
+@dataclass
+class SourceDoc:
+    """A piece of real source text we fetched, before it is saved into a job."""
+    title: str
+    url: str
+    text: str
+    provider: str
+    kind: str                 # "encyclopedia", "user_supplied", ...
+    license_note: str = ""
+
+
+class SourceProvider(Provider):
+    @abstractmethod
+    def find(self, topic: str, *, limit: int = 3) -> List[SourceDoc]:
+        """Return up to `limit` documents about the topic (may be empty)."""
