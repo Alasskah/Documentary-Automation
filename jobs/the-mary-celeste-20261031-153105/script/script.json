@@ -1,0 +1,341 @@
+{
+  "title": "The Ghost of the Atlantic: The Riddle of the Mary Celeste",
+  "logline": "When a sound merchant brigantine is discovered drifting riderless on the high seas, an international inquiry uncovers no signs of struggle—only the complete and permanent vanishing of ten human lives.",
+  "topic": "The Mary Celeste",
+  "style": "history",
+  "target_words": 1500,
+  "words": 1024,
+  "est_minutes": 6.826666666666667,
+  "attempt": 0,
+  "sections": [
+    {
+      "name": "The Empty Vessel",
+      "role": "hook",
+      "purpose": "Introduce the moment of discovery on December 4, 1872, establishing the central paradox: a seaworthy ship abandoned without an obvious trace of violence or catastrophe.",
+      "tension": "Why would an experienced captain, his family, and an able crew abandon a sound, floating vessel in the middle of the ocean?",
+      "target_words": 115,
+      "claim_ids": [
+        "C9",
+        "C10",
+        "C11",
+        "C13",
+        "C14"
+      ],
+      "beats": [
+        {
+          "id": "B1",
+          "text": "On December 4, 1872, midway between the Azores and Portugal, the Canadian brigantine Dei Gratia discovered the Mary Celeste drifting and deserted.",
+          "claim_ids": [
+            "C9"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B2",
+          "text": "When boarded by Dei Gratia's crew, the vessel had about three and a half feet of water in the hold, but was still seaworthy. The cargo and personal belongings were undisturbed. Yet the Mary Celeste's only lifeboat, a small yawl, was missing, along with most of the ship's papers and the captain's navigational instruments.",
+          "claim_ids": [
+            "C10",
+            "C11",
+            "C13"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B3",
+          "text": "None of the ten people who were aboard the Mary Celeste were ever seen or heard from again. Why had they fled?",
+          "claim_ids": [
+            "C14"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B4",
+          "text": "To understand what drove them into the sea, the story must return to the ship's troubled beginnings.",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    },
+    {
+      "name": "The Past of the Amazon",
+      "role": "context",
+      "purpose": "Trace the vessel's origins, its early misfortunes, its rebirth under Captain Benjamin Briggs, and its departure from New York Harbor with a hazardous cargo and a young family.",
+      "tension": "Everything was prepared for a standard transatlantic run, but the cargo of commercial alcohol and the Atlantic weather lay directly in their path.",
+      "target_words": 231,
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "beats": [
+        {
+          "id": "B5",
+          "text": "The Mary Celeste began her career in 1861 under the name Amazon, a Canadian-built merchant brigantine registered in America. Trouble came almost immediately. After supervising the loading of cargo, her first captain, Robert McLellan, fell ill and died on June 19, 1861.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B6",
+          "text": "In October 1867, a storm drove the Amazon ashore at Cape Breton Island, and her owners abandoned her as a wreck. But an American mariner, Richard W. Haines, restored the vessel and registered her as an American ship under the name Mary Celeste in December 1868.",
+          "claim_ids": [
+            "C3",
+            "C4"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B7",
+          "text": "An extensive refitting in early 1872 added a second deck, enlarged her dimensions, and increased her displacement to 282.28 tonnes. That October, Benjamin Spooner Briggs acquired a one-third share in the Mary Celeste and became her captain.",
+          "claim_ids": [
+            "C5",
+            "C6"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B8",
+          "text": "On November 7, 1872, the Mary Celeste departed New York Harbor bound for Genoa, carrying 1,701 barrels of alcohol. Briggs was accompanied by a crew of seven men, his wife Sarah, and their infant daughter Sophia.",
+          "claim_ids": [
+            "C7",
+            "C8"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B9",
+          "text": "They sailed out toward the open ocean, where a profound silence would soon swallow their voyage.",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    },
+    {
+      "name": "Nine Days of Silence",
+      "role": "rising",
+      "purpose": "Detail the final known location of the ship off Santa Maria, the salvors' journey into Gibraltar, and the immediate suspicion directed at the crew by British authorities.",
+      "tension": "Did the crew abandon ship out of sudden mortal fear, or was something far darker covered up by the men who brought her to port?",
+      "target_words": 346,
+      "claim_ids": [
+        "C12",
+        "C15",
+        "C16"
+      ],
+      "beats": [
+        {
+          "id": "B10",
+          "text": "The written record had broken off hundreds of miles out at sea. The final entry in the Mary Celeste's log was dated November 25, recording a position off Santa Maria Island in the Azores.",
+          "claim_ids": [
+            "C12"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B11",
+          "text": "Bringing the derelict vessel in would demand an exhausting effort from a tiny skeleton crew. First mate Oliver Deveau and two seamen sailed the Mary Celeste to Gibraltar, arriving on December 13, 1872.",
+          "claim_ids": [
+            "C15"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B12",
+          "text": "Instead of praise or a straightforward salvage claim, the mariners found themselves facing immediate distrust. Frederick Solly-Flood, the Attorney General conducting the salvage hearings in Gibraltar, suspected that a crime had been committed.",
+          "claim_ids": [
+            "C16"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B13",
+          "text": "Did the crew abandon ship out of sudden fear, or was something far darker covered up?",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    },
+    {
+      "name": "The Gibraltar Inquiry",
+      "role": "turn",
+      "purpose": "Showcase Frederick Solly-Flood's lurid murder theory and its subsequent collapse under scientific and naval examination, ending with a begrudging salvage award.",
+      "tension": "With murder scientifically ruled out, the court clears the men but leaves the core question entirely unanswered.",
+      "target_words": 346,
+      "claim_ids": [
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "beats": [
+        {
+          "id": "B14",
+          "text": "The inquiry in Gibraltar was meant to settle salvage, but suspicion took hold almost immediately.",
+          "claim_ids": [],
+          "kind": "transition"
+        },
+        {
+          "id": "B15",
+          "text": "A sensational theory was soon introduced to the inquiry by Frederick Solly-Flood. Solly-Flood theorized that the crew had consumed the alcohol cargo and murdered the Briggs family and ship's officers in a violent uprising. It was an explosive accusation that treated the salvage as a cover for mutiny, yet it remained pure speculation, an unproven theory built on suspicion rather than demonstrated fact.",
+          "claim_ids": [
+            "C17"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B16",
+          "text": "The inquiry searched for proof of bloodshed, focusing intently on what appeared to be physical evidence of a violent struggle. Suspected stains were discovered on the captain's sword and along the ship's rail, fueling claims that a deadly fight had occurred. But the allegations soon collapsed under closer inspection, as scientific testing proved that suspected stains found on the captain's sword and ship's rail were not blood.",
+          "claim_ids": [
+            "C18"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B17",
+          "text": "Investigators also pointed to damage on the vessel itself as further evidence of deliberate human violence. That claim was subjected to professional naval assessment, which reached an entirely different finding. A report by US Navy Captain Robert W. Shufeldt concluded that marks on the bow were caused by natural action of the sea rather than man-made cuts.",
+          "claim_ids": [
+            "C19"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B18",
+          "text": "Every physical claim of violence had fallen apart under scrutiny, leaving the court without a case.",
+          "claim_ids": [],
+          "kind": "transition"
+        },
+        {
+          "id": "B19",
+          "text": "Yet when the final decision came down, the court offered little generosity to those who had brought the vessel in. Chief Justice Sir James Cochrane awarded the salvors £1,700, an amount considered far lower than expected. The men were free to leave without criminal charges, but the diminished payment felt like a begrudging compromise, tainted by lingering mistrust.",
+          "claim_ids": [
+            "C20"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B20",
+          "text": "With murder scientifically ruled out, the court cleared the men, but the true reason for the abandonment remained unanswered.",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    },
+    {
+      "name": "Whispers in the Hold",
+      "role": "theory",
+      "purpose": "Examine the technical theories proposed by mariners and researchers—faulty soundings, invisible vapor blasts, and panic in the hold.",
+      "tension": "A sudden rush of fumes explains a panicked evacuation, but without survivors, every explanation remains an educated guess.",
+      "target_words": 288,
+      "claim_ids": [
+        "C21",
+        "C22",
+        "C23"
+      ],
+      "beats": [
+        {
+          "id": "B21",
+          "text": "If violence was ruled out, what could drive an experienced captain and crew to take their chances in an open boat?",
+          "claim_ids": [],
+          "kind": "transition"
+        },
+        {
+          "id": "B22",
+          "text": "Oliver Deveau suggested a mechanical deception might be to blame. In Deveau's view, Briggs may have abandoned ship after a malfunctioning pump or a false sounding gave the impression the vessel was rapidly taking on water.",
+          "claim_ids": [
+            "C21"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B23",
+          "text": "Yet water was not the only danger that could have threatened the ship.",
+          "claim_ids": [],
+          "kind": "transition"
+        },
+        {
+          "id": "B24",
+          "text": "Oliver Cobb and later researchers proposed a different crisis entirely. They suggested that escaping alcohol fumes or rumblings in the hold caused the crew to panic, driving everyone to evacuate into the yawl.",
+          "claim_ids": [
+            "C22"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B25",
+          "text": "For decades, skeptics questioned how any combustion could occur without charring the vessel. But a 2006 television experiment demonstrated that a gas explosion could generate a blast and flame without leaving soot, burning, or scorch marks.",
+          "claim_ids": [
+            "C23"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B26",
+          "text": "A sudden rush of fumes explains a panicked evacuation, but without survivors, every explanation remains an educated guess.",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    },
+    {
+      "name": "The Living Legend",
+      "role": "conclusion",
+      "purpose": "Call back to the silent decks found in 1872, trace how fiction and myth supplanted fact, detail the ship's fraudulent end in Haiti, and confront the enduring silence surrounding ten vanished souls.",
+      "tension": "The ship could be rebuilt, renamed, and eventually wrecked, but the fate of Benjamin, Sarah, little Sophia, and their crew remains locked forever in the Atlantic.",
+      "target_words": 173,
+      "claim_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "beats": [
+        {
+          "id": "B27",
+          "text": "Where the investigation faltered, fiction rushed into the silence. In 1884, Arthur Conan Doyle published 'J. Habakuk Jephson's Statement', popularizing the alternate spelling 'Marie Celeste'.",
+          "claim_ids": [
+            "C24"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B28",
+          "text": "Over time, the theories became almost fantastical. Chambers' Journal suggested in 1904 that the crew of the Mary Celeste might have been plucked from the ship by a giant octopus or squid.",
+          "claim_ids": [
+            "C25"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B29",
+          "text": "Decades later, filmmakers found their own answers. The 1935 British mystery film The Mystery of the Mary Celeste starred Béla Lugosi as a traumatized sailor seeking revenge. Later, the 2020 American horror thriller film Haunting of the Mary Celeste portrayed a crew vanishing due to an interdimensional rift on the vessel.",
+          "claim_ids": [
+            "C27",
+            "C28"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B30",
+          "text": "The actual ship survived the sea only to meet a criminal end. In 1885, the Mary Celeste was deliberately wrecked off the coast of Haiti in an attempted insurance fraud.",
+          "claim_ids": [
+            "C26"
+          ],
+          "kind": "narration"
+        },
+        {
+          "id": "B31",
+          "text": "A ship can be destroyed and forgotten, but the truth of what happened out on the water remains locked forever in silence.",
+          "claim_ids": [],
+          "kind": "transition"
+        }
+      ]
+    }
+  ]
+}

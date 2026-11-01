@@ -1,0 +1,38 @@
+{
+  "beats": [
+    {
+      "claim_ids": [
+        "C24"
+      ],
+      "kind": "narration",
+      "text": "Where the investigation faltered, fiction rushed into the silence. In 1884, Arthur Conan Doyle published 'J. Habakuk Jephson's Statement', popularizing the alternate spelling 'Marie Celeste'."
+    },
+    {
+      "claim_ids": [
+        "C25"
+      ],
+      "kind": "narration",
+      "text": "Over time, the theories became almost fantastical. Chambers' Journal suggested in 1904 that the crew of the Mary Celeste might have been plucked from the ship by a giant octopus or squid."
+    },
+    {
+      "claim_ids": [
+        "C27",
+        "C28"
+      ],
+      "kind": "narration",
+      "text": "Decades later, filmmakers found their own answers. The 1935 British mystery film The Mystery of the Mary Celeste starred Béla Lugosi as a traumatized sailor seeking revenge. Later, the 2020 American horror thriller film Haunting of the Mary Celeste portrayed a crew vanishing due to an interdimensional rift on the vessel."
+    },
+    {
+      "claim_ids": [
+        "C26"
+      ],
+      "kind": "narration",
+      "text": "The actual ship survived the sea only to meet a criminal end. In 1885, the Mary Celeste was deliberately wrecked off the coast of Haiti in an attempted insurance fraud."
+    },
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "A ship can be destroyed and forgotten, but the truth of what happened out on the water remains locked forever in silence."
+    }
+  ]
+}

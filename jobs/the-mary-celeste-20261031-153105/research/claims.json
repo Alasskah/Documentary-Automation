@@ -1,0 +1,527 @@
+{
+  "topic": "The Mary Celeste",
+  "generated_at": "2026-11-01T11:41:18+00:00",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The Mary Celeste was a Canadian-built, American-registered merchant brigantine launched in 1861 under the name Amazon.",
+      "label": "verified",
+      "role": "setup",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Mary Celeste (, often erroneously referred to as Marie Celeste) was a Canadian-built, American-registered, merchant brigantine that was discovered adrift and deserted in the Atlantic Ocean off the Azores on December 4, 1872.",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "Mary Celeste was built in Spencers Island, Nova Scotia, and launched under British registration as Amazon in 1861.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C2",
+      "text": "The Amazon's first captain, Robert McLellan, fell ill after supervising the loading of cargo and died on June 19, 1861.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "After supervising the ship's loading, Captain McLellan fell ill; his condition worsened. The Amazon returned to Spencers Island, where McLellan died on June 19.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "text": "In October 1867, the Amazon was driven ashore in a storm at Cape Breton Island and was abandoned as a wreck by her owners.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "In October 1867, at Cape Breton Island, Amazon was driven ashore in a storm and was so badly damaged that her owners abandoned her as a wreck.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C4",
+      "text": "American mariner Richard W. Haines restored the vessel and registered her as an American ship under the name Mary Celeste in December 1868.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "He made himself her captain, and in December 1868, registered her with the Collector of the Port of New York as an American vessel, under a new name, Mary Celeste.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C5",
+      "text": "An extensive refitting in early 1872 added a second deck, enlarged the ship's dimensions, and increased her displacement to 282.28 tonnes.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Early in 1872, the ship underwent a major refitting, costing $10,000, which enlarged her considerably.",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "Among the structural changes, a second deck was added; an inspector's report refers to extensions to the poop deck, new transoms, and the replacement of many timbers. The work increased the ship's displacement to 282.28 tonnes.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C6",
+      "text": "In October 1872, Benjamin Spooner Briggs acquired a one-third share in Mary Celeste and became her captain.",
+      "label": "verified",
+      "role": "setup",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "On October 29, 1872, the consortium was made up of Winchester with six shares and two minor investors with one share apiece; the remaining four of twelve shares were held by the ship's new captain, Benjamin Spooner Briggs.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C7",
+      "text": "The Mary Celeste departed New York Harbor on November 7, 1872, carrying a cargo of 1,701 barrels of alcohol bound for Genoa.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "On October 20, 1872, Briggs arrived at Pier 50 on the East River in New York City to supervise the loading of the ship's cargo of 1,701 barrels of alcohol",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "The weather eased two days later, and Mary Celeste left the harbor and entered the Atlantic.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C8",
+      "text": "Captain Briggs was accompanied on the voyage by his wife Sarah, their infant daughter Sophia, and a crew of seven men.",
+      "label": "verified",
+      "role": "setup",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "On the morning of Tuesday, November 5, Mary Celeste left Pier 50 with Briggs, his wife and daughter, and seven crew members, and moved into New York Harbor.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C9",
+      "text": "On December 4, 1872, the Canadian brigantine Dei Gratia discovered the Mary Celeste drifting and deserted midway between the Azores and Portugal.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Dei Gratia reached a position of 38°20′N 17°15′W, midway between the Azores and the coast of mainland Portugal about 1 pm on Wednesday, December 4, 1872, land time (Thursday, December 5, sea time).",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "The Canadian brigantine Dei Gratia found the Mary Celeste in a dishevelled but seaworthy condition under partial sail and with the lifeboat missing.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C10",
+      "text": "When boarded by Dei Gratia's crew, the Mary Celeste had about three and a half feet of water in the hold, but was still seaworthy.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "About three and a half feet (1.1 m) of water were in the hold, a significant but not alarming amount for a ship of this size.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C11",
+      "text": "The Mary Celeste's only lifeboat, a small yawl, was missing from the ship.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "The ship's single lifeboat was a small yawl that had apparently been stowed across the main hatch, but it was missing, while the binnacle housing the ship's compass had shifted from its place and its glass cover was broken.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C12",
+      "text": "The final entry in the Mary Celeste's log was dated November 25, recording a position off Santa Maria Island in the Azores.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "They found the ship's daily log in the mate's cabin, and its final entry was dated at 8 am on November 25, nine days earlier. It recorded Mary Celeste's position then as 37°1′N 25°1′W off Santa Maria Island in the Azores, nearly 400 nautical miles (740 km) from the point where Dei Gratia encountered the ship.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C13",
+      "text": "Most of the ship's papers and the captain's navigational instruments were missing, but the cargo and personal belongings were undisturbed.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "He found personal items scattered about Briggs' cabin, including a sheathed sword under the bed, but most of the ship's papers were missing, along with the captain's navigational instruments.",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "The cargo of alcohol was intact, and the captain's and crew's personal belongings were undisturbed.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C14",
+      "text": "None of the ten people who were aboard the Mary Celeste were ever seen or heard from again.",
+      "label": "verified",
+      "role": "mystery",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "None of those who had been on board were ever seen or heard from again.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C15",
+      "text": "First mate Oliver Deveau and two seamen sailed the Mary Celeste to Gibraltar, arriving on December 13, 1872.",
+      "label": "verified",
+      "role": "event",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Morehouse divided Dei Gratia's crew of eight between the two vessels, sending Deveau and two experienced seamen to Mary Celeste, while four others and he remained on Dei Gratia.",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "Dei Gratia reached Gibraltar on December 12; Mary Celeste had encountered fog and arrived on the following morning.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C16",
+      "text": "Frederick Solly-Flood, the Attorney General conducting the salvage hearings in Gibraltar, suspected that a crime had been committed.",
+      "label": "verified",
+      "role": "turning_point",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "The testimonies of Deveau and Wright convinced Flood unalterably that a crime had been committed, a belief picked up by the New York Shipping and Commercial List on December 21",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C17",
+      "text": "Frederick Solly-Flood theorized that the crew had consumed the alcohol cargo and murdered the Briggs family and ship's officers.",
+      "label": "speculation",
+      "role": "theory",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "On January 22, 1873, he sent the reports to the Board of Trade in London, adding his own conclusion that the crew had gotten at the alcohol and murdered the Briggs family and the ship's officers in a drunken frenzy.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": false,
+      "model_label": "speculation",
+      "note": ""
+    },
+    {
+      "id": "C18",
+      "text": "Scientific testing proved that suspected stains found on the captain's sword and ship's rail were not blood.",
+      "label": "verified",
+      "role": "turning_point",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Flood's theories of mutiny and murder received significant setbacks when scientific analysis of the stains found on the sword and elsewhere on the ship showed that they were not blood.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C19",
+      "text": "A report by US Navy Captain Robert W. Shufeldt concluded that marks on the bow were caused by natural action of the sea rather than man-made cuts.",
+      "label": "verified",
+      "role": "turning_point",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "In Shufeldt's view, the marks on the bow were not man-made, but came from the natural actions of the sea on the ship's timbers.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C20",
+      "text": "Chief Justice Sir James Cochrane awarded the salvors £1,700, an amount considered far lower than expected.",
+      "label": "verified",
+      "role": "outcome",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "The question of the salvage payment was decided on April 8, when Cochrane announced the award: £1,700, or about one-fifth of the total value of ship and cargo. This was far lower than the general expectation",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C21",
+      "text": "Oliver Deveau suggested that Briggs abandoned ship after a malfunctioning pump or false sounding gave the impression the vessel was rapidly taking on water.",
+      "label": "speculation",
+      "role": "theory",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "He suggested that Briggs abandoned ship after a false sounding because of a malfunction, perhaps of the pumps, that created a false impression that the vessel was rapidly accumulating water.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": false,
+      "model_label": "speculation",
+      "note": ""
+    },
+    {
+      "id": "C22",
+      "text": "Oliver Cobb and later researchers proposed that escaping alcohol fumes or rumblings in the hold caused the crew to panic and evacuate into the yawl.",
+      "label": "speculation",
+      "role": "theory",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Briggs' cousin Oliver Cobb was a strong proponent of this theory, in which a sufficiently alarming scenario—rumblings from the hold, the smell of escaping fumes, and possibly an explosion—could have caused Briggs to have ordered the evacuation of the ship.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": false,
+      "model_label": "speculation",
+      "note": ""
+    },
+    {
+      "id": "C23",
+      "text": "A 2006 television experiment demonstrated that a gas explosion could generate a blast and flame without leaving soot, burning, or scorch marks.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Using butane gas, he created an explosion that caused a considerable blast and ball of flame, but contrary to expectation, no fire damage occurred within the replica hold.",
+          "verified": true
+        },
+        {
+          "source_id": "S1",
+          "quote": "There was a spectacular wave of flame, but behind it was relatively cool air. No soot was left behind and there was no burning or scorching.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C24",
+      "text": "In 1884, Arthur Conan Doyle published 'J. Habakuk Jephson's Statement', popularizing the alternate spelling 'Marie Celeste'.",
+      "label": "verified",
+      "role": "outcome",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "In 1884, Arthur Conan Doyle wrote \"J. Habakuk Jephson's Statement\", a short story based on the mystery. The story's popularity led to the \"Marie Celeste\" spelling becoming more common than the original in everyday use.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C25",
+      "text": "Chambers' Journal suggested in 1904 that the crew of the Mary Celeste might have been plucked from the ship by a giant octopus or squid.",
+      "label": "speculation",
+      "role": "theory",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "Chambers' Journal of September 17, 1904, suggests that the entire complement of Mary Celeste was plucked off one by one by a giant octopus or squid.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": false,
+      "model_label": "speculation",
+      "note": ""
+    },
+    {
+      "id": "C26",
+      "text": "In 1885, the Mary Celeste was deliberately wrecked off the coast of Haiti in an attempted insurance fraud.",
+      "label": "verified",
+      "role": "outcome",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "quote": "In 1885, the captain deliberately wrecked her off the coast of Haiti as part of an attempted insurance fraud.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C27",
+      "text": "The 1935 British mystery film The Mystery of the Mary Celeste starred Béla Lugosi as a traumatized sailor seeking revenge.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S3",
+          "quote": "The Mystery of the Mary Celeste (U.S. title: Phantom Ship) is a 1935 British mystery film directed by Denison Clift and starring Béla Lugosi and Shirley Grey with Arthur Margetson.",
+          "verified": true
+        },
+        {
+          "source_id": "S3",
+          "quote": "Outstanding role is played by Bela Lugosi as a seaman who had sailed in the boat six years previously and been thrashed until he is a mental and physical wreck.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    },
+    {
+      "id": "C28",
+      "text": "The 2020 American horror thriller film Haunting of the Mary Celeste portrays a crew vanishing due to an interdimensional rift on the vessel.",
+      "label": "verified",
+      "role": "context",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "Haunting of the Mary Celeste is a 2020 American horror thriller film directed by Shana Betz with a script from David Ross and Jerome Oliver.",
+          "verified": true
+        },
+        {
+          "source_id": "S2",
+          "quote": "When the boat breaks down and her crew begins to vanish one by one, her theory proves true that the boat contains a rift between dimensions.",
+          "verified": true
+        }
+      ],
+      "accounts": [],
+      "single_source": true,
+      "model_label": "verified",
+      "note": ""
+    }
+  ]
+}

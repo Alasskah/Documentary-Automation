@@ -1,0 +1,30 @@
+{
+  "beats": [
+    {
+      "text": "The written record had broken off hundreds of miles out at sea. The final entry in the Mary Celeste's log was dated November 25, recording a position off Santa Maria Island in the Azores.",
+      "claim_ids": [
+        "C12"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "Bringing the derelict vessel in would demand an exhausting effort from a tiny skeleton crew. First mate Oliver Deveau and two seamen sailed the Mary Celeste to Gibraltar, arriving on December 13, 1872.",
+      "claim_ids": [
+        "C15"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "Instead of praise or a straightforward salvage claim, the mariners found themselves facing immediate distrust. Frederick Solly-Flood, the Attorney General conducting the salvage hearings in Gibraltar, suspected that a crime had been committed.",
+      "claim_ids": [
+        "C16"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "Did the crew abandon ship out of sudden fear, or was something far darker covered up?",
+      "claim_ids": [],
+      "kind": "transition"
+    }
+  ]
+}

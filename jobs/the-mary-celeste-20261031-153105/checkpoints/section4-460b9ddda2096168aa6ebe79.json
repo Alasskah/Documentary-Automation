@@ -1,0 +1,47 @@
+{
+  "beats": [
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "The inquiry in Gibraltar was meant to settle salvage, but suspicion took hold almost immediately."
+    },
+    {
+      "claim_ids": [
+        "C17"
+      ],
+      "kind": "narration",
+      "text": "A sensational theory was soon introduced to the inquiry by Frederick Solly-Flood. Solly-Flood theorized that the crew had consumed the alcohol cargo and murdered the Briggs family and ship's officers in a violent uprising. It was an explosive accusation that treated the salvage as a cover for mutiny, yet it remained pure speculation, an unproven theory built on suspicion rather than demonstrated fact."
+    },
+    {
+      "claim_ids": [
+        "C18"
+      ],
+      "kind": "narration",
+      "text": "The inquiry searched for proof of bloodshed, focusing intently on what appeared to be physical evidence of a violent struggle. Suspected stains were discovered on the captain's sword and along the ship's rail, fueling claims that a deadly fight had occurred. But the allegations soon collapsed under closer inspection, as scientific testing proved that suspected stains found on the captain's sword and ship's rail were not blood."
+    },
+    {
+      "claim_ids": [
+        "C19"
+      ],
+      "kind": "narration",
+      "text": "Investigators also pointed to damage on the vessel itself as further evidence of deliberate human violence. That claim was subjected to professional naval assessment, which reached an entirely different finding. A report by US Navy Captain Robert W. Shufeldt concluded that marks on the bow were caused by natural action of the sea rather than man-made cuts."
+    },
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "Every physical claim of violence had fallen apart under scrutiny, leaving the court without a case."
+    },
+    {
+      "claim_ids": [
+        "C20"
+      ],
+      "kind": "narration",
+      "text": "Yet when the final decision came down, the court offered little generosity to those who had brought the vessel in. Chief Justice Sir James Cochrane awarded the salvors £1,700, an amount considered far lower than expected. The men were free to leave without criminal charges, but the diminished payment felt like a begrudging compromise, tainted by lingering mistrust."
+    },
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "With murder scientifically ruled out, the court cleared the men, but the true reason for the abandonment remained unanswered."
+    }
+  ]
+}

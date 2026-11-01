@@ -1,0 +1,171 @@
+{
+  "status": "failed",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B1",
+      "message": "C9 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B2",
+      "message": "C10 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B2",
+      "message": "C11 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B2",
+      "message": "C13 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B3",
+      "message": "C14 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B5",
+      "message": "C1 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B5",
+      "message": "C2 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B6",
+      "message": "C3 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B6",
+      "message": "C4 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B7",
+      "message": "C5 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B7",
+      "message": "C6 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B8",
+      "message": "C7 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B8",
+      "message": "C8 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B10",
+      "message": "C12 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B11",
+      "message": "C15 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B12",
+      "message": "C16 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B16",
+      "message": "C18 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B17",
+      "message": "C19 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B19",
+      "message": "C20 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B25",
+      "message": "C23 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B27",
+      "message": "C24 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B29",
+      "message": "C27 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B29",
+      "message": "C28 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "warning",
+      "code": "SINGLE_SOURCE",
+      "beat": "B30",
+      "message": "C26 rests on a single source; consider confirming it elsewhere."
+    },
+    {
+      "severity": "error",
+      "code": "LENGTH",
+      "beat": "",
+      "message": "Script is 1024 words; the target is about 1500 (about 10 min)."
+    },
+    {
+      "severity": "warning",
+      "code": "ONE_SOURCE_PROVIDER",
+      "beat": "",
+      "message": "All sources come from one provider (wikipedia). Add independent sources if you can."
+    }
+  ],
+  "ai_review": {
+    "status": "skipped",
+    "reason": "Gemini's answer was cut off (too long). Try a shorter topic or length.",
+    "issues": []
+  },
+  "stats": {
+    "errors": 1,
+    "warnings": 25,
+    "words": 1024
+  }
+}

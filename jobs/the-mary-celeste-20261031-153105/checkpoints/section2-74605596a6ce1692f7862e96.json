@@ -1,0 +1,41 @@
+{
+  "beats": [
+    {
+      "text": "The Mary Celeste began her career in 1861 under the name Amazon, a Canadian-built merchant brigantine registered in America. Trouble came almost immediately. After supervising the loading of cargo, her first captain, Robert McLellan, fell ill and died on June 19, 1861.",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "In October 1867, a storm drove the Amazon ashore at Cape Breton Island, and her owners abandoned her as a wreck. But an American mariner, Richard W. Haines, restored the vessel and registered her as an American ship under the name Mary Celeste in December 1868.",
+      "claim_ids": [
+        "C3",
+        "C4"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "An extensive refitting in early 1872 added a second deck, enlarged her dimensions, and increased her displacement to 282.28 tonnes. That October, Benjamin Spooner Briggs acquired a one-third share in the Mary Celeste and became her captain.",
+      "claim_ids": [
+        "C5",
+        "C6"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "On November 7, 1872, the Mary Celeste departed New York Harbor bound for Genoa, carrying 1,701 barrels of alcohol. Briggs was accompanied by a crew of seven men, his wife Sarah, and their infant daughter Sophia.",
+      "claim_ids": [
+        "C7",
+        "C8"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "They sailed out toward the open ocean, where a profound silence would soon swallow their voyage.",
+      "claim_ids": [],
+      "kind": "transition"
+    }
+  ]
+}

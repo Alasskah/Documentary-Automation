@@ -1,0 +1,82 @@
+{
+  "title": "The Ghost of the Atlantic: The Riddle of the Mary Celeste",
+  "logline": "When a sound merchant brigantine is discovered drifting riderless on the high seas, an international inquiry uncovers no signs of struggle—only the complete and permanent vanishing of ten human lives.",
+  "sections": [
+    {
+      "name": "The Empty Vessel",
+      "role": "hook",
+      "purpose": "Introduce the moment of discovery on December 4, 1872, establishing the central paradox: a seaworthy ship abandoned without an obvious trace of violence or catastrophe.",
+      "tension": "Why would an experienced captain, his family, and an able crew abandon a sound, floating vessel in the middle of the ocean?",
+      "claim_ids": [
+        "C9",
+        "C10",
+        "C11",
+        "C13",
+        "C14"
+      ]
+    },
+    {
+      "name": "The Past of the Amazon",
+      "role": "context",
+      "purpose": "Trace the vessel's origins, its early misfortunes, its rebirth under Captain Benjamin Briggs, and its departure from New York Harbor with a hazardous cargo and a young family.",
+      "tension": "Everything was prepared for a standard transatlantic run, but the cargo of commercial alcohol and the Atlantic weather lay directly in their path.",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "name": "Nine Days of Silence",
+      "role": "rising",
+      "purpose": "Detail the final known location of the ship off Santa Maria, the salvors' journey into Gibraltar, and the immediate suspicion directed at the crew by British authorities.",
+      "tension": "Did the crew abandon ship out of sudden mortal fear, or was something far darker covered up by the men who brought her to port?",
+      "claim_ids": [
+        "C12",
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "name": "The Gibraltar Inquiry",
+      "role": "turn",
+      "purpose": "Showcase Frederick Solly-Flood's lurid murder theory and its subsequent collapse under scientific and naval examination, ending with a begrudging salvage award.",
+      "tension": "With murder scientifically ruled out, the court clears the men but leaves the core question entirely unanswered.",
+      "claim_ids": [
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    },
+    {
+      "name": "Whispers in the Hold",
+      "role": "theory",
+      "purpose": "Examine the technical theories proposed by mariners and researchers—faulty soundings, invisible vapor blasts, and panic in the hold.",
+      "tension": "A sudden rush of fumes explains a panicked evacuation, but without survivors, every explanation remains an educated guess.",
+      "claim_ids": [
+        "C21",
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "name": "The Living Legend",
+      "role": "conclusion",
+      "purpose": "Call back to the silent decks found in 1872, trace how fiction and myth supplanted fact, detail the ship's fraudulent end in Haiti, and confront the enduring silence surrounding ten vanished souls.",
+      "tension": "The ship could be rebuilt, renamed, and eventually wrecked, but the fate of Benjamin, Sarah, little Sophia, and their crew remains locked forever in the Atlantic.",
+      "claim_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "beats": [
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "If violence was ruled out, what could drive an experienced captain and crew to take their chances in an open boat?"
+    },
+    {
+      "claim_ids": [
+        "C21"
+      ],
+      "kind": "narration",
+      "text": "Oliver Deveau suggested a mechanical deception might be to blame. In Deveau's view, Briggs may have abandoned ship after a malfunctioning pump or a false sounding gave the impression the vessel was rapidly taking on water."
+    },
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "Yet water was not the only danger that could have threatened the ship."
+    },
+    {
+      "claim_ids": [
+        "C22"
+      ],
+      "kind": "narration",
+      "text": "Oliver Cobb and later researchers proposed a different crisis entirely. They suggested that escaping alcohol fumes or rumblings in the hold caused the crew to panic, driving everyone to evacuate into the yawl."
+    },
+    {
+      "claim_ids": [
+        "C23"
+      ],
+      "kind": "narration",
+      "text": "For decades, skeptics questioned how any combustion could occur without charring the vessel. But a 2006 television experiment demonstrated that a gas explosion could generate a blast and flame without leaving soot, burning, or scorch marks."
+    },
+    {
+      "claim_ids": [],
+      "kind": "transition",
+      "text": "A sudden rush of fumes explains a panicked evacuation, but without survivors, every explanation remains an educated guess."
+    }
+  ]
+}

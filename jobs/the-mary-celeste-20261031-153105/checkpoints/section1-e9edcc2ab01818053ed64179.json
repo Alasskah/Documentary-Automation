@@ -1,0 +1,32 @@
+{
+  "beats": [
+    {
+      "text": "On December 4, 1872, midway between the Azores and Portugal, the Canadian brigantine Dei Gratia discovered the Mary Celeste drifting and deserted.",
+      "claim_ids": [
+        "C9"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "When boarded by Dei Gratia's crew, the vessel had about three and a half feet of water in the hold, but was still seaworthy. The cargo and personal belongings were undisturbed. Yet the Mary Celeste's only lifeboat, a small yawl, was missing, along with most of the ship's papers and the captain's navigational instruments.",
+      "claim_ids": [
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "None of the ten people who were aboard the Mary Celeste were ever seen or heard from again. Why had they fled?",
+      "claim_ids": [
+        "C14"
+      ],
+      "kind": "narration"
+    },
+    {
+      "text": "To understand what drove them into the sea, the story must return to the ship's troubled beginnings.",
+      "claim_ids": [],
+      "kind": "transition"
+    }
+  ]
+}

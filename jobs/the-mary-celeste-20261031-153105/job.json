@@ -10,7 +10,7 @@
   "outputs": {},
   "costs": {
     "paid_api_calls": 0,
-    "estimated_cost_usd": 0,
+    "estimated_cost_usd": 0.0,
     "note": "Free-only mode: paid providers are blocked."
   },
   "upload": {
@@ -37,6 +37,11 @@
       "time": "2026-11-01T11:29:00+00:00",
       "type": "RuntimeError",
       "message": "research blocked: Could not get an answer from Gemini: The server answered HTTP 503. { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }. It tried twice. Google may be busy; run the same c"
+    },
+    {
+      "time": "2026-11-01T11:55:49+00:00",
+      "type": "RuntimeError",
+      "message": "fact_check blocked: Fact-check FAILED with 1 error(s): LENGTH. See script/factcheck.md. Run 'script --rewrite' to write a fresh draft."
     }
   ],
   "request": {
@@ -48,16 +53,20 @@
   "pipeline": {
     "stages": {
       "research": {
-        "status": "blocked",
-        "started_at": "2026-11-01T11:28:32+00:00",
-        "reason": "Could not get an answer from Gemini: The server answered HTTP 503. { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }. It tried twice. Google may be busy; run the same c",
-        "finished_at": "2026-11-01T11:29:00+00:00"
+        "status": "done",
+        "started_at": "2026-11-01T11:38:17+00:00",
+        "finished_at": "2026-11-01T11:41:18+00:00"
       },
       "script": {
-        "status": "pending"
+        "status": "done",
+        "started_at": "2026-11-01T11:41:18+00:00",
+        "finished_at": "2026-11-01T11:54:44+00:00"
       },
       "fact_check": {
-        "status": "pending"
+        "status": "blocked",
+        "started_at": "2026-11-01T11:54:44+00:00",
+        "reason": "Fact-check FAILED with 1 error(s): LENGTH. See script/factcheck.md. Run 'script --rewrite' to write a fresh draft.",
+        "finished_at": "2026-11-01T11:55:49+00:00"
       },
       "scene_plan": {
         "status": "pending"
@@ -91,7 +100,91 @@
     }
   },
   "ledger": {
-    "entries": [],
-    "total_cost_usd": 0
+    "entries": [
+      {
+        "time": "2026-11-01T11:41:17+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "extract_claims (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:44:05+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "outline (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:45:36+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section1 (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:47:17+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section2 (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:49:47+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section3 (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:52:07+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section4 (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:53:40+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section5 (try 1)"
+      },
+      {
+        "time": "2026-11-01T11:54:44+00:00",
+        "provider": "gemini-text",
+        "kind": "llm",
+        "cost_class": "free_tier",
+        "units": 1,
+        "unit_name": "call",
+        "est_cost_usd": 0.0,
+        "note": "section6 (try 1)"
+      }
+    ],
+    "total_cost_usd": 0.0
+  },
+  "brain": {
+    "script_attempts": 0
   }
 }
