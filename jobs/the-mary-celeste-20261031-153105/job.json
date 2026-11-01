@@ -32,6 +32,11 @@
       "time": "2026-11-01T11:28:17+00:00",
       "type": "RuntimeError",
       "message": "research blocked: Could not get an answer from Gemini: Could not reach the server: The read operation timed out"
+    },
+    {
+      "time": "2026-11-01T11:29:00+00:00",
+      "type": "RuntimeError",
+      "message": "research blocked: Could not get an answer from Gemini: The server answered HTTP 503. { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }. It tried twice. Google may be busy; run the same c"
     }
   ],
   "request": {
@@ -44,9 +49,9 @@
     "stages": {
       "research": {
         "status": "blocked",
-        "started_at": "2026-11-01T11:26:16+00:00",
-        "reason": "Could not get an answer from Gemini: Could not reach the server: The read operation timed out",
-        "finished_at": "2026-11-01T11:28:17+00:00"
+        "started_at": "2026-11-01T11:28:32+00:00",
+        "reason": "Could not get an answer from Gemini: The server answered HTTP 503. { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } }. It tried twice. Google may be busy; run the same c",
+        "finished_at": "2026-11-01T11:29:00+00:00"
       },
       "script": {
         "status": "pending"
