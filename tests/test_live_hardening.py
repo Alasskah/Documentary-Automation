@@ -114,7 +114,7 @@ def test_mark_exhausted_is_a_noop_for_unlimited_providers(tmp_path):
 def test_server_echoing_the_key_is_scrubbed_from_errors():
     boom = NetworkError("The server answered HTTP 500. key=" + KEY, status=500, body=KEY)
     with pytest.raises(BrainError) as stop:
-        provider(Seq(boom), []).generate("x")
+        provider(Seq(boom, boom), []).generate("x")
     assert KEY not in str(stop.value) and REDACTED in str(stop.value)
 
 
@@ -213,3 +213,62 @@ def test_gemini_models_empty_list_is_an_error(clienv, monkeypatch, capsys):
     monkeypatch.setenv("GEMINI_API_KEY", KEY)
     monkeypatch.setattr(cli, "list_models", lambda key: [])
     assert main(["gemini-models"]) == 1 and "no usable text models" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- timeouts and server hiccups (SIMULATED)
+TIMEOUT = NetworkError("Could not reach the server: The read operation timed out")
+
+
+def test_timeout_is_retried_once_with_backoff_then_succeeds():
+    from docuauto.providers.gemini import RETRY_BACKOFF
+    http, sleeps = Seq(TIMEOUT, ok()), []
+    assert provider(http, sleeps).generate("x").text == '{"a": 1}'
+    assert sleeps == [RETRY_BACKOFF] and http.calls == 2
+
+
+def test_two_timeouts_stop_after_exactly_two_attempts():
+    http, sleeps = Seq(TIMEOUT, TIMEOUT, ok()), []
+    with pytest.raises(BrainError, match="tried twice"):
+        provider(http, sleeps).generate("x")
+    assert http.calls == 2 and len(sleeps) == 1
+
+
+@pytest.mark.parametrize("status", [500, 503])
+def test_transient_server_errors_get_one_retry(status):
+    http, sleeps = Seq(NetworkError("x", status=status), ok()), []
+    provider(http, sleeps).generate("x")
+    assert http.calls == 2
+
+
+@pytest.mark.parametrize("status", [400, 404])
+def test_client_errors_are_never_retried(status):
+    http, sleeps = Seq(NetworkError("x", status=status), ok()), []
+    with pytest.raises(BrainError):
+        provider(http, sleeps).generate("x")
+    assert http.calls == 1 and sleeps == []
+
+
+def test_provider_uses_a_long_timeout():
+    seen = {}
+
+    def http(url, **kw):
+        seen.update(kw)
+        return ok()
+    provider(http, []).generate("x")
+    assert seen["timeout"] >= 180
+
+
+def test_retry_after_timeout_is_counted_against_the_daily_allowance(tmp_path):
+    prov = provider(Seq(TIMEOUT, ok()), [])
+    tracker = QuotaTracker(tmp_path / "quota.json")
+    runner = LLMRunner(prov, tracker, CostLedger(), tmp_path / "cp")
+    runner.ask_json("t", "p", lambda d: None)
+    assert tracker.used(prov.info) == 2          # the timed-out attempt AND its retry both count
+
+
+def test_retry_cannot_exceed_the_daily_cap(tmp_path):
+    prov = GeminiProvider("gemini-2.5-flash", 1, environ={"GEMINI_API_KEY": KEY},
+                          http=Seq(TIMEOUT, ok()), sleep=lambda s: None)
+    runner = LLMRunner(prov, QuotaTracker(tmp_path / "quota.json"), CostLedger(), tmp_path / "cp")
+    with pytest.raises(QuotaExceeded):
+        runner.ask_json("t", "p", lambda d: None)
