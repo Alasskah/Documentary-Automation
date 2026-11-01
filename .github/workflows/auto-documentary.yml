@@ -1,0 +1,129 @@
+name: Automatic documentary (weekly)
+
+# Starts ONE new documentary a week (research, script, fact-check) and then STOPS for your review.
+# It never approves a script and contains no upload, publish or YouTube step.
+# Free Gemini only. At most 20 AI requests a day in total (retries included, manual runs included).
+#
+# OFF BY DEFAULT: scheduled runs do nothing until you create the repository VARIABLE  AUTO_SCHEDULE = on
+#   (Settings > Secrets and variables > Actions > Variables). Set it to anything else (or delete it) to pause.
+# You can also switch the whole workflow off: Actions > Automatic documentary (weekly) > "..." > Disable workflow.
+# NOTE: GitHub only runs schedules from the default branch, and switches schedules off after 60 days with no
+# repository activity (re-enable them from the Actions tab).
+on:
+  schedule:
+    - cron: "23 6 * * *"      # every day 06:23 UTC; the scheduler itself allows only one NEW film per 7 days
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = only show what would happen (no AI calls, nothing created). real = do it now."
+        type: choice
+        default: dry-run
+        options: [dry-run, real]
+      clear_failures:
+        description: "Acknowledge earlier failed runs so the schedule can continue (after you fixed the cause)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # only used to save text files to the jobs-data branch
+
+concurrency:
+  group: documentary-brain-data   # shared with the manual workflow, so saved files never collide
+  cancel-in-progress: false
+
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide whether to run
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          AUTO_SCHEDULE: ${{ vars.AUTO_SCHEDULE }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$AUTO_SCHEDULE" = "on" ]; then echo "args=" >> "$GITHUB_OUTPUT"; echo "go=yes" >> "$GITHUB_OUTPUT"
+            else
+              echo "go=no" >> "$GITHUB_OUTPUT"
+              echo "Automatic runs are OFF. Set the repository variable AUTO_SCHEDULE to 'on' to enable them." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          elif [ "$MODE" = "real" ]; then echo "args=--manual" >> "$GITHUB_OUTPUT"; echo "go=yes" >> "$GITHUB_OUTPUT"
+          else echo "args=--manual --dry-run" >> "$GITHUB_OUTPUT"; echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the key is set (real runs only)
+        if: steps.gate.outputs.go == 'yes' && !contains(steps.gate.outputs.args, 'dry-run')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "ERROR: the GitHub secret GEMINI_API_KEY is not set." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+
+      - name: Install Python packages
+        if: steps.gate.outputs.go == 'yes'
+        run: python -m pip install -r requirements.txt
+
+      - name: Make sure the jobs-data branch exists
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          if ! git ls-remote --exit-code --heads origin jobs-data >/dev/null 2>&1; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            empty_tree=$(git hash-object -t tree /dev/null)
+            first=$(git commit-tree "$empty_tree" -m "Start jobs-data branch")
+            git push origin "$first:refs/heads/jobs-data"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+        with:
+          ref: jobs-data
+          path: data
+
+      - name: Run the scheduler
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_DAILY_REQUEST_LIMIT: ${{ vars.GEMINI_DAILY_REQUEST_LIMIT }}
+          AUTO_SCHEDULE: ${{ vars.AUTO_SCHEDULE }}
+          JOBS_DIR: data/jobs
+          STATE_DIR: data/state
+          ARGS: ${{ steps.gate.outputs.args }}
+          CLEAR: ${{ inputs.clear_failures }}
+        run: |
+          set -o pipefail
+          extra=""
+          [ "$CLEAR" = "true" ] && extra="--clear-failures"
+          # shellcheck disable=SC2086
+          python -m docuauto auto $ARGS $extra 2>&1 | tee run-output.txt
+
+      - name: Show the result on the run summary page
+        if: always() && steps.gate.outputs.go == 'yes'
+        run: |
+          {
+            echo '### Automatic documentary'
+            echo '```'
+            [ -f run-output.txt ] && cat run-output.txt
+            echo '```'
+            echo 'Records: branch **jobs-data**, file `state/schedule.json`; job files under `jobs/<job name>/`.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the text files to the jobs-data branch
+        if: always() && steps.gate.outputs.go == 'yes'
+        working-directory: data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to save."; else
+            git commit -q -m "Automatic documentary run"
+            git push origin HEAD:jobs-data
+          fi
