@@ -47,7 +47,7 @@ def test_env_example_has_no_real_looking_secrets():
 
 def test_gemini_settings_defaults_and_overrides():
     s = load_settings(env={}, dotenv_path=None)
-    assert s.gemini_model == "gemini-2.5-flash" and s.gemini_daily_limit == 20 and str(s.state_dir) == "state"
+    assert s.gemini_model == "gemini-3.8-flash" and s.gemini_daily_limit == 20 and str(s.state_dir) == "state"
     s = load_settings(env={"GEMINI_MODEL": "Gemini-2.5-Flash-Lite", "GEMINI_DAILY_REQUEST_LIMIT": "5", "STATE_DIR": "st"},
                       dotenv_path=None)
     assert (s.gemini_model, s.gemini_daily_limit, str(s.state_dir)) == ("gemini-2.5-flash-lite", 5, "st")
