@@ -56,6 +56,12 @@ allowance resets (**midnight Pacific time**) and it continues where it stopped.
   live service**; the first time you hit a limit, tell Claude exactly what the run's error said.
 - Our own cap (`GEMINI_DAILY_REQUEST_LIMIT`, default 20) is counted per attempt and saved on the `jobs-data` branch.
 
+## If a run says "The read operation timed out"
+Google took too long to answer. The system now waits up to 180 seconds per answer, and after a timeout or a Google-side
+error (HTTP 500/502/503/504) it pauses 15 seconds and tries **once** more. Both attempts count against your daily cap, so
+there is no hidden extra use. Errors like 400 or 404 are never retried. If it still fails, run **brain** again later;
+saved steps are reused. Not verified against the live service.
+
 ## Your first live test (recommended settings)
 Use a harmless, well-documented public topic and a SHORT film so it uses little free allowance:
 1. Run **gemini-models** first. It proves your key works and shows the model names you can use. If

@@ -31,6 +31,9 @@ KEY_ENV = "GEMINI_API_KEY"
 
 HttpFn = Callable[..., Any]
 MAX_RATE_LIMIT_WAIT = 90   # seconds; one wait-and-retry per call, never a loop
+REQUEST_TIMEOUT = 180      # seconds to wait for one answer (long prompts on newer models can be slow)
+RETRY_BACKOFF = 15         # seconds to pause before the single retry after a timeout / server hiccup
+TRANSIENT_STATUSES = (500, 502, 503, 504)
 _RETRY_DELAY_RE = re.compile(r'retrydelay"?\s*[:=]\s*"?(\d+(?:\.\d+)?)s', re.I)
 
 
@@ -54,7 +57,7 @@ class GeminiProvider(LLMProvider):
     def __init__(
         self, model: str, daily_limit: int, *,
         environ: Optional[Mapping[str, str]] = None, http: HttpFn = http_json,
-        sleep: Callable[[float], None] = time.sleep,
+        sleep: Callable[[float], None] = time.sleep, timeout: int = REQUEST_TIMEOUT,
     ) -> None:
         model = validate_gemini_model(model)
         key = (environ if environ is not None else os.environ).get(KEY_ENV, "").strip()
@@ -68,6 +71,9 @@ class GeminiProvider(LLMProvider):
         self._key = key
         self._http = http
         self._sleep = sleep
+        self._timeout = timeout
+        # Set by LLMRunner: counts the retry against the daily allowance (raises QuotaExceeded if none left).
+        self.before_retry: Optional[Callable[[], None]] = None
         self.info = ProviderInfo(
             name="gemini-text", kind=Kind.LLM, cost_class=CostClass.FREE_TIER, secret_env=KEY_ENV,
             daily_quota=daily_limit, quota_reset_tz="America/Los_Angeles",
@@ -93,13 +99,14 @@ class GeminiProvider(LLMProvider):
         for attempt in (1, 2):
             try:
                 reply = self._http(url, method="POST", headers={"x-goog-api-key": self._key},
-                                   body=body, timeout=120)
+                                   body=body, timeout=self._timeout)
                 break
             except NetworkError as exc:
                 if exc.status == 429:
                     kind, delay = classify_429(exc.body or str(exc))
                     if kind == "minute" and attempt == 1:
                         self._sleep(min(delay + 1, MAX_RATE_LIMIT_WAIT))   # brief pause, then one retry
+                        self._count_retry()
                         continue
                     where = ("today's free allowance is used up" if kind == "day"
                              else "Google says you are over a free limit")
@@ -113,8 +120,20 @@ class GeminiProvider(LLMProvider):
                         f"AI Studio key, the model name is available to you (run: python -m docuauto "
                         f"gemini-models) and the Gemini API is available for your account/region."
                     ) from None
-                raise BrainError(self._scrub(f"Could not get an answer from Gemini: {exc}")) from None
+                if (exc.status == 0 or exc.status in TRANSIENT_STATUSES) and attempt == 1:
+                    # Timeout, dropped connection or a Google-side hiccup: pause, then try ONCE more.
+                    # The retry is counted against the daily allowance, so it can never loop or hide usage.
+                    self._sleep(RETRY_BACKOFF)
+                    self._count_retry()
+                    continue
+                hint = (" It tried twice. Google may be busy; run the same command again later (finished "
+                        "steps are saved).") if (exc.status == 0 or exc.status in TRANSIENT_STATUSES) else ""
+                raise BrainError(self._scrub(f"Could not get an answer from Gemini: {exc}.{hint}")) from None
         return self._parse(reply)
+
+    def _count_retry(self) -> None:
+        if self.before_retry is not None:
+            self.before_retry()
 
     @staticmethod
     def _parse(reply: Any) -> LLMResult:

@@ -34,6 +34,9 @@ class LLMRunner:
         self.cache_dir = Path(cache_dir)
         self.on_call = on_call or (lambda: None)
         self.real_calls = 0
+        # A retry inside the provider is a real extra call: count it against the daily allowance too.
+        if hasattr(provider, "before_retry"):
+            provider.before_retry = lambda: self.tracker.consume(self.provider.info)
 
     def _key(self, task: str, system: str, prompt: str, salt: str) -> str:
         model = getattr(self.provider, "model", self.provider.info.name)
