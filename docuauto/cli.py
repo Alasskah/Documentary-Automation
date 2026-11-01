@@ -96,6 +96,10 @@ def _build_parser() -> argparse.ArgumentParser:
             cmd.add_argument("--notes", default="", help="optional direction for the rewrite (max 500 chars)")
         if name in ("factcheck", "brain"):
             cmd.add_argument("--no-ai-review", action="store_true", help="skip the advisory AI review pass")
+    auto = sub.add_parser("auto", help="automatic weekly documentary: pick a topic, then research, script, fact-check")
+    auto.add_argument("--dry-run", action="store_true", help="only show what would happen (no AI calls, nothing created)")
+    auto.add_argument("--manual", action="store_true", help="started by hand: ignore the AUTO_SCHEDULE on/off switch")
+    auto.add_argument("--clear-failures", action="store_true", help="acknowledge earlier failed runs so the schedule can continue")
     sub.add_parser("gemini-models", help="list the models your Gemini key can use")
     return parser
 
@@ -145,6 +149,28 @@ def _run_brain_command(args, settings) -> int:
         print(f"AI calls this run: {llm.real_calls} (saved answers are reused for free)\n")
         print(PipelineJob.load(job.dir).summary())
     return 0
+
+
+def _cmd_auto(args, settings) -> int:
+    import os
+    from . import scheduler
+    enabled = args.manual or os.environ.get("AUTO_SCHEDULE", "").strip().lower() == "on"
+    # A dry run makes no AI call, so it works without a key (a placeholder is never sent anywhere).
+    env = {KEY_ENV: "dry-run-placeholder"} if args.dry_run else None
+    provider = GeminiProvider(settings.gemini_model, min(settings.gemini_daily_limit, scheduler.MAX_DAILY_CALLS),
+                              environ=env)
+    ProviderRegistry().register(provider)
+    out = scheduler.run_auto(
+        jobs_dir=settings.jobs_dir, state_dir=settings.state_dir, provider=provider,
+        sources_factory=lambda job: [LocalFilesSource(job.dir / "inputs"), WikipediaSource()],
+        wikipedia=WikipediaSource(), enabled=enabled, dry_run=args.dry_run, clear_failures=args.clear_failures,
+        trigger="manual" if args.manual else "schedule")
+    report = redact_text(scheduler.render_report(out, trigger="manual" if args.manual else "schedule"))
+    print(report)
+    if not args.dry_run:
+        (settings.state_dir / "schedule-last-run.md").parent.mkdir(parents=True, exist_ok=True)
+        (settings.state_dir / "schedule-last-run.md").write_text(report, encoding="utf-8")
+    return 1 if out.status == "failed" else 0
 
 
 def _cmd_check(settings, log) -> int:
@@ -201,6 +227,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         if args.command in ("research", "script", "factcheck", "brain"):
             return _run_brain_command(args, settings)
+        if args.command == "auto":
+            return _cmd_auto(args, settings)
         if args.command == "gemini-models":
             import os
             key = os.environ.get(KEY_ENV, "").strip()
