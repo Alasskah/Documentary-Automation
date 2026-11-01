@@ -27,6 +27,11 @@
       "time": "2026-11-01T11:05:54+00:00",
       "type": "RuntimeError",
       "message": "research blocked: Could not get an answer from Gemini: Could not reach the server: The read operation timed out"
+    },
+    {
+      "time": "2026-11-01T11:28:17+00:00",
+      "type": "RuntimeError",
+      "message": "research blocked: Could not get an answer from Gemini: Could not reach the server: The read operation timed out"
     }
   ],
   "request": {
@@ -39,9 +44,9 @@
     "stages": {
       "research": {
         "status": "blocked",
-        "started_at": "2026-11-01T11:03:53+00:00",
+        "started_at": "2026-11-01T11:26:16+00:00",
         "reason": "Could not get an answer from Gemini: Could not reach the server: The read operation timed out",
-        "finished_at": "2026-11-01T11:05:54+00:00"
+        "finished_at": "2026-11-01T11:28:17+00:00"
       },
       "script": {
         "status": "pending"
